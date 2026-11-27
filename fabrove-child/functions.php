@@ -290,7 +290,7 @@ add_shortcode( 'fabrove_trust', function ( $atts ) {
  * [fabrove_wishlist] — rendered client-side from localStorage.
  */
 add_shortcode( 'fabrove_wishlist', function () {
-	return '<div class="fr-wishlist-page woocommerce" data-fr-wishlist-page><p class="fr-muted">' . esc_html__( 'Loading your wishlist…', 'fabrove-child' ) . '</p></div>';
+	return '<div class="fr-wishlist-page woocommerce" data-fr-wishlist-page><div class="fr-wl-skel" aria-busy="true"><div><div class="fr-skel is-img"></div><div class="fr-skel fr-skel-line"></div></div><div><div class="fr-skel is-img"></div><div class="fr-skel fr-skel-line"></div></div></div></div>';
 } );
 
 /* -------------------------------------------------------------------------

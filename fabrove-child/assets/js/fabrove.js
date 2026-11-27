@@ -12,9 +12,12 @@
 
 	/* ---------------- Toast ---------------- */
 	var toastTimer;
-	function toast(html) {
+	function toast(html, type) {
 		var el = qs('.fr-toast'); if (!el) return;
-		el.innerHTML = html; el.classList.add('is-show');
+		type = type || 'cart';
+		var icon = type === 'wish' ? '♥' : (type === 'info' ? 'i' : '✓');
+		el.className = 'fr-toast fr-toast--' + type;
+		el.innerHTML = '<span class="fr-toast__icon" aria-hidden="true">' + icon + '</span><span>' + html + '</span>'; el.classList.add('is-show');
 		clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2800);
 	}
 
@@ -77,6 +80,7 @@
 				var q = input.value.trim(); if (q === last) return; last = q;
 				if (q.length < 2) { list.innerHTML = ''; return; }
 				if (ctrl) ctrl.abort(); ctrl = 'AbortController' in window ? new AbortController() : null;
+				list.innerHTML = [1, 2, 3].map(function () { return '<li class="fr-lr-skel" aria-hidden="true"><div class="fr-skel"></div><div><div class="fr-skel fr-skel-line is-sm"></div><div class="fr-skel fr-skel-line" style="width:25%"></div></div></li>'; }).join('');
 				fetch(cfg.storeApi + '?per_page=6&search=' + encodeURIComponent(q), ctrl ? { signal: ctrl.signal } : {})
 					.then(function (r) { return r.json(); })
 					.then(function (items) {
@@ -118,7 +122,7 @@
 		var body = qs('.fr-modal__body', modal);
 		lastFocus = d.activeElement;
 		modal.classList.toggle('is-small', !!small);
-		if (content === 'loading') { body.classList.add('is-loading'); body.innerHTML = '<span class="fr-spinner"></span>'; }
+		if (content === 'loading') { body.classList.remove('is-loading'); body.innerHTML = '<div class="fr-qv fr-qv--skel" aria-busy="true" aria-label="Loading"><div class="fr-qv__media"><div class="fr-skel"></div></div><div class="fr-qv__summary"><div class="fr-skel fr-skel-line is-lg"></div><div class="fr-skel fr-skel-line is-sm"></div><div class="fr-skel fr-skel-line"></div><div class="fr-skel fr-skel-line"></div><div class="fr-skel fr-skel-line is-sm"></div><div class="fr-skel fr-skel-btn"></div></div></div>'; }
 		else { body.classList.remove('is-loading'); body.innerHTML = ''; if (typeof content === 'string') body.innerHTML = content; else body.appendChild(content); }
 		modal.hidden = false; d.documentElement.classList.add('fr-lock');
 		var c = qs('.fr-modal__close', modal); if (c) c.focus({ preventScroll: true });
@@ -179,7 +183,7 @@
 	if ($) {
 		$(d.body).on('added_to_cart', function () {
 			var cartUrl = (qs('.header-cart-button') || {}).href || '/cart/';
-			toast('✓ ' + esc(cfg.i18n.added) + ' <a href="' + esc(cartUrl) + '">View cart →</a>');
+			toast(esc(cfg.i18n.added) + ' <a href="' + esc(cartUrl) + '">View cart</a>', 'cart');
 			setTimeout(function () { qsa('.header-cart-total').forEach(function (b) { b.classList.remove('fr-bump'); void b.offsetWidth; b.classList.add('fr-bump'); }); }, 120);
 		});
 	}
@@ -263,7 +267,7 @@
 		var b = e.target.closest('[data-fr-wish]'); if (!b) return;
 		e.preventDefault(); e.stopPropagation();
 		var id = +b.getAttribute('data-fr-wish'), list = wlGet(), i = list.indexOf(id);
-		if (i > -1) { list.splice(i, 1); toast('Removed from wishlist'); } else { list.unshift(id); toast('♥ Saved to wishlist <a href="' + esc(cfg.wishlistUrl) + '">View →</a>'); }
+		if (i > -1) { list.splice(i, 1); toast('Removed from wishlist', 'info'); } else { list.unshift(id); toast('Saved to wishlist <a href="' + esc(cfg.wishlistUrl) + '">View</a>', 'wish'); }
 		wlSet(list.slice(0, 60)); syncWishButtons(d);
 		b.classList.remove('fr-pop'); void b.offsetWidth; b.classList.add('fr-pop');
 		var page = b.closest('[data-fr-wishlist-page]'); if (page) renderWishlist(page);
@@ -276,6 +280,7 @@
 				'<div class="fr-empty__actions"><a class="button fr-btn fr-btn--primary" href="' + esc(cfg.shopUrl) + '">Start shopping</a></div></div>';
 			return;
 		}
+		page.innerHTML = '<div class="fr-wl-skel" aria-busy="true">' + ids.slice(0, 4).map(function () { return '<div><div class="fr-skel is-img"></div><div class="fr-skel fr-skel-line"></div><div class="fr-skel fr-skel-line is-sm"></div></div>'; }).join('') + '</div>';
 		fetch(cfg.storeApi + '?per_page=60&include=' + ids.join(','))
 			.then(function (r) { return r.json(); })
 			.then(function (items) {
