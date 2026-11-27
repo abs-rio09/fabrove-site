@@ -122,7 +122,7 @@ add_action( 'woocommerce_no_products_found', function () {
 	if ( is_search() ) {
 		echo fabrove_empty_state( // phpcs:ignore
 			'search',
-			sprintf( /* translators: %s search term */ __( 'No results for “%s”', 'fabrove-child' ), get_search_query() ),
+			sprintf( /* translators: %s search term */ __( 'No results for “%s”', 'fabrove-child' ), wp_strip_all_tags( get_search_query( false ) ) ),
 			'বানানটা আরেকবার দেখুন, অথবা নিচের ক্যাটাগরি থেকে খুঁজুন। পছন্দের ডিজাইন না পেলে মেসেজ করুন।',
 			array(
 				array( __( 'Browse all products', 'fabrove-child' ), wc_get_page_permalink( 'shop' ), 'primary' ),
@@ -130,7 +130,9 @@ add_action( 'woocommerce_no_products_found', function () {
 			)
 		);
 	} elseif ( $filtered ) {
-		$clear = strtok( set_url_scheme( 'http://' . wp_unslash( $_SERVER['HTTP_HOST'] ?? '' ) . wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), '?' ); // phpcs:ignore
+		// Same page without query string; built from the site URL (never from the Host header).
+		$path  = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', PHP_URL_PATH ); // phpcs:ignore
+		$clear = home_url( '/' . ltrim( $path, '/' ) );
 		echo fabrove_empty_state( // phpcs:ignore
 			'filter',
 			__( 'No products match these filters', 'fabrove-child' ),

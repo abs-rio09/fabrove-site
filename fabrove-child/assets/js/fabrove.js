@@ -164,10 +164,11 @@
 		var btn = e.target.closest('[data-fr-quickview]'); if (!btn) return;
 		e.preventDefault();
 		openModal('loading');
-		fetch(cfg.ajaxUrl + '?action=fabrove_quick_view&id=' + encodeURIComponent(btn.getAttribute('data-fr-quickview')), { credentials: 'same-origin' })
+		var card = btn.closest('li.product'), link = card ? qs('a.woocommerce-LoopProduct-link, a[href*="/product/"]', card) : null;
+		fetch(cfg.ajaxUrl + '?action=fabrove_quick_view&id=' + encodeURIComponent(btn.getAttribute('data-fr-quickview')) + '&nonce=' + encodeURIComponent(cfg.qvNonce || ''), { credentials: 'same-origin' })
 			.then(function (r) { return r.json(); })
 			.then(function (res) {
-				if (!res || !res.success) { closeModal(); return; }
+				if (!res || !res.success) { closeModal(); if (link) window.location = link.href; return; }
 				openModal(res.data.html);
 				var body = qs('.fr-modal__body', modal);
 				if ($) {

@@ -93,6 +93,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 	wp_localize_script( 'fabrove-child', 'FabRove', array(
 		'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+		'qvNonce'     => wp_create_nonce( 'fabrove-quick-view' ),
 		'wcAjaxUrl'   => class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( '%%endpoint%%' ) : '',
 		'storeApi'    => esc_url_raw( rest_url( 'wc/store/v1/products' ) ),
 		'shopUrl'     => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ),
@@ -337,7 +338,12 @@ add_filter( 'woocommerce_sale_flash', function ( $html, $post, $product ) {
  * Quick view (AJAX)
  * ---------------------------------------------------------------------- */
 function fabrove_quick_view() {
-	$id      = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
+	// Read-only public data, but still require a valid nonce (cache-safe: the action is not "woocommerce-*",
+	// so WooCommerce's guest-session nonce user does not apply and cached pages keep valid nonces for 12 h).
+	if ( ! check_ajax_referer( 'fabrove-quick-view', 'nonce', false ) ) {
+		wp_send_json_error( array( 'reason' => 'nonce' ), 403 );
+	}
+	$id      = isset( $_GET['id'] ) ? absint( wp_unslash( $_GET['id'] ) ) : 0;
 	$product = $id ? wc_get_product( $id ) : null;
 	if ( ! $product || 'publish' !== $product->get_status() || ! $product->is_visible() ) {
 		wp_send_json_error( null, 404 );
