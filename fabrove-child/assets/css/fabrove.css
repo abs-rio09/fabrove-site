@@ -1063,3 +1063,5 @@ a:focus-visible, .fr-bn__item:focus-visible { outline-offset: 3px; border-radius
 .woocommerce-form__label-for-checkbox, .woocommerce-checkout #payment ul.payment_methods li label { cursor: pointer; }
 /* Screen-reader only helper */
 .fr-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Final QA: close button overlays the image instead of reserving a column */
+.fr-modal__close { float: none !important; display: flex !important; position: sticky; top: .6rem; margin: .6rem .6rem -46px auto !important; }
