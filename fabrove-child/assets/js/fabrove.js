@@ -24,9 +24,12 @@
 	/* ---------------- Announcement bar rotation (mobile/tablet) ---------------- */
 	function initAnnounce() {
 		var items = qsa('.fr-announce__item'); if (items.length < 2) return;
-		var i = 0;
-		setInterval(function () {
-			if (window.innerWidth > 1024 || d.hidden) return;
+		var i = 0, ticks = 0, paused = false, bar = qs('.fr-announce'), timer;
+		['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { bar.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+		['mouseleave', 'focusout'].forEach(function (ev) { bar.addEventListener(ev, function () { paused = false; }); });
+		timer = setInterval(function () {
+			if (window.innerWidth > 1024 || d.hidden || paused) return;
+			if (++ticks > items.length * 3) { clearInterval(timer); return; }
 			var cur = items[i]; i = (i + 1) % items.length; var next = items[i];
 			cur.classList.remove('is-active'); cur.classList.add('is-leaving');
 			next.classList.remove('is-leaving'); next.classList.add('is-active');
@@ -120,11 +123,14 @@
 	function openModal(content, small) {
 		if (!modal) return;
 		var body = qs('.fr-modal__body', modal);
-		lastFocus = d.activeElement;
+		if (modal.hidden) lastFocus = d.activeElement; // keep the original trigger across skeleton → content
 		modal.classList.toggle('is-small', !!small);
 		if (content === 'loading') { body.classList.remove('is-loading'); body.innerHTML = '<div class="fr-qv fr-qv--skel" aria-busy="true" aria-label="Loading"><div class="fr-qv__media"><div class="fr-skel"></div></div><div class="fr-qv__summary"><div class="fr-skel fr-skel-line is-lg"></div><div class="fr-skel fr-skel-line is-sm"></div><div class="fr-skel fr-skel-line"></div><div class="fr-skel fr-skel-line"></div><div class="fr-skel fr-skel-line is-sm"></div><div class="fr-skel fr-skel-btn"></div></div></div>'; }
 		else { body.classList.remove('is-loading'); body.innerHTML = ''; if (typeof content === 'string') body.innerHTML = content; else body.appendChild(content); }
 		modal.hidden = false; d.documentElement.classList.add('fr-lock');
+		var dlg = qs('.fr-modal__dialog', modal), h = qs('h2', body);
+		if (h) { h.id = h.id || 'fr-modal-title'; dlg.setAttribute('aria-labelledby', h.id); dlg.removeAttribute('aria-label'); }
+		else { dlg.removeAttribute('aria-labelledby'); dlg.setAttribute('aria-label', 'Loading'); }
 		var c = qs('.fr-modal__close', modal); if (c) c.focus({ preventScroll: true });
 	}
 	function closeModal() {
@@ -133,6 +139,21 @@
 		qs('.fr-modal__body', modal).innerHTML = '';
 		if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 	}
+	/* Keep keyboard focus inside an open dialog/drawer (Tab / Shift+Tab wrap around). */
+	function trapFocus(container, e) {
+		var f = qsa('a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', container)
+			.filter(function (el) { return el.offsetParent !== null; });
+		if (!f.length) return;
+		var first = f[0], last = f[f.length - 1];
+		if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+		else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+		else if (!container.contains(d.activeElement)) { e.preventDefault(); first.focus(); }
+	}
+	d.addEventListener('keydown', function (e) {
+		if (e.key !== 'Tab') return;
+		if (modal && !modal.hidden) trapFocus(qs('.fr-modal__dialog', modal), e);
+		else if (d.body.classList.contains('fr-filters-open')) { var sd = qs('#secondary'); if (sd) trapFocus(sd, e); }
+	});
 	if (modal) {
 		modal.addEventListener('click', function (e) { if (e.target.closest('[data-fr-close]')) closeModal(); });
 		d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeFilters(); } });
@@ -220,7 +241,12 @@
 	}
 
 	/* ---------------- Mobile filters (off-canvas sidebar) ---------------- */
-	function closeFilters() { d.body.classList.remove('fr-filters-open'); var t = qs('[data-fr-filter-toggle]'); if (t) t.setAttribute('aria-expanded', 'false'); }
+	function closeFilters() {
+		if (!d.body.classList.contains('fr-filters-open')) return;
+		d.body.classList.remove('fr-filters-open'); var t = qs('[data-fr-filter-toggle]'), sd = qs('#secondary');
+		if (sd) sd.removeAttribute('aria-modal');
+		if (t) { t.setAttribute('aria-expanded', 'false'); t.focus(); }
+	}
 	function initFilters() {
 		var toggle = qs('[data-fr-filter-toggle]'), side = qs('#secondary');
 		if (!toggle || !side) { if (toggle) toggle.remove(); return; }
@@ -228,7 +254,12 @@
 		var head = d.createElement('div'); head.className = 'fr-filters-head';
 		head.innerHTML = '<strong>Filter</strong><button type="button" aria-label="Close filters"><span class="fr-icon"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>';
 		side.insertBefore(head, side.firstChild);
-		toggle.addEventListener('click', function () { d.body.classList.add('fr-filters-open'); toggle.setAttribute('aria-expanded', 'true'); });
+		side.setAttribute('aria-label', 'Filters'); side.setAttribute('role', 'dialog');
+		toggle.setAttribute('aria-controls', 'secondary');
+		toggle.addEventListener('click', function () {
+			d.body.classList.add('fr-filters-open'); toggle.setAttribute('aria-expanded', 'true'); side.setAttribute('aria-modal', 'true');
+			setTimeout(function () { var c = qs('.fr-filters-head button', side); if (c) c.focus(); }, 50);
+		});
 		qs('button', head).addEventListener('click', closeFilters);
 		d.addEventListener('click', function (e) {
 			if (d.body.classList.contains('fr-filters-open') && !e.target.closest('#secondary') && !e.target.closest('[data-fr-filter-toggle]')) closeFilters();

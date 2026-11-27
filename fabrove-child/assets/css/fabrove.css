@@ -11,7 +11,7 @@
 	--fr-lilac: #D8C8D9;
 	--fr-lilac-soft: #EEE6EE;
 	--fr-gold: #D2B07A;
-	--fr-gold-dark: #B8955E;
+	--fr-gold-dark: #7E6030; /* AA on pearl/white (5.3:1); use --fr-gold only on dark backgrounds */
 	--fr-text: #3D3540;
 	--fr-muted: #6B5F6E;
 	--fr-white: #FFFFFF;
@@ -32,7 +32,7 @@
 	--fr-fs-h3: clamp(1.3rem, 1.15rem + .6vw, 1.6rem); --fr-fs-h2: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); --fr-fs-h1: clamp(2.2rem, 1.6rem + 2.8vw, 3.8rem);
 	/* Motion */
 	--fr-dur-fast: 150ms; --fr-dur: 220ms; --fr-dur-slow: 300ms; --fr-dur-enter: 450ms;
-	--fr-ring: 0 0 0 3px rgba(210, 176, 122, .55);
+	--fr-ring: 0 0 0 2px var(--fr-pearl), 0 0 0 4px var(--fr-plum);
 
 	/* Kadence globals */
 	--global-palette1: #39243F;
@@ -76,7 +76,7 @@ h3 { font-size: var(--fr-fs-h3); line-height: 1.25; }
 a { color: var(--fr-plum); transition: color var(--fr-dur) var(--fr-ease); }
 a:hover { color: var(--fr-gold-dark); }
 ::selection { background: var(--fr-lilac); color: var(--fr-plum-dark); }
-:focus-visible { outline: 2px solid var(--fr-gold); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--fr-plum); outline-offset: 2px; }
 .fr-muted { color: var(--fr-muted); }
 .content-bg, body.content-style-unboxed .site { background: transparent; }
 .entry-content-wrap { padding: 0; }
@@ -592,8 +592,8 @@ html.fr-lock, html.fr-lock body { overflow: hidden; }
 .fr-chat-btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: .5em; padding: .75em 1em; border-radius: var(--fr-radius); color: #fff !important; text-decoration: none; font-weight: 600; font-size: .9rem; transition: transform .2s var(--fr-ease), filter .2s; }
 .fr-chat-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .fr-chat-btn .fr-icon { width: 20px; height: 20px; }
-.fr-chat-btn--msg { background: linear-gradient(135deg, #0a7cff, #a334fa); }
-.fr-chat-btn--wa { background: #1fa855; }
+.fr-chat-btn--msg { background: linear-gradient(135deg, #0866d8, #7b2bd6); }
+.fr-chat-btn--wa { background: #117a43; }
 .product_meta { font-size: .85rem; color: var(--fr-muted); border-top: 1px solid var(--fr-line); padding-top: 1rem; margin-top: 1rem; }
 .woocommerce-tabs { margin-top: 2rem; }
 .woocommerce div.product .woocommerce-tabs ul.tabs { display: flex; gap: 1.5rem; padding: 0; border-bottom: 1px solid var(--fr-line); overflow-x: auto; }
@@ -637,7 +637,7 @@ html.fr-lock, html.fr-lock body { overflow: hidden; }
 	position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 9991;
 	display: inline-flex; align-items: center; gap: .55rem; height: 56px; padding: 0 1.1rem 0 .95rem;
 	border-radius: 999px; color: #fff !important; text-decoration: none; font-weight: 600; font-size: .9rem;
-	background: linear-gradient(135deg, #0a7cff, #a334fa); box-shadow: 0 10px 28px rgba(10,124,255,.35);
+	background: linear-gradient(135deg, #0866d8, #7b2bd6); box-shadow: 0 10px 28px rgba(10,124,255,.35);
 	transition: transform .3s var(--fr-ease), box-shadow .3s, bottom .4s var(--fr-ease);
 	animation: fr-float-in .6s 1.2s var(--fr-ease) both;
 }
@@ -829,7 +829,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 .fr-empty__actions .button { min-height: 48px; display: inline-flex; align-items: center; gap: .5em; }
 .fr-btn--ghost { background: transparent !important; color: var(--fr-plum) !important; }
 .fr-btn--ghost:hover { background: var(--fr-plum) !important; color: #fff !important; }
-.fr-btn--messenger { background: linear-gradient(135deg, #0a7cff, #a334fa) !important; border-color: transparent !important; color: #fff !important; }
+.fr-btn--messenger { background: linear-gradient(135deg, #0866d8, #7b2bd6) !important; border-color: transparent !important; color: #fff !important; }
 .fr-empty__chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.5rem; }
 .fr-empty__chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--fr-line); background: var(--fr-pearl); color: var(--fr-plum); text-decoration: none; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
 .fr-empty__chips a:hover { background: var(--fr-plum); color: #fff; border-color: var(--fr-plum); }
@@ -1044,3 +1044,17 @@ input[type="submit"]:focus-visible, .fr-chat-btn:focus-visible, .fr-empty__chips
 .woocommerce-checkout #payment .woocommerce-privacy-policy-text { font-size: .82rem; color: var(--fr-muted); }
 @media (min-width: 1025px) { .woocommerce-checkout form.checkout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
 #order_review_heading { text-align: left; }
+
+
+/* ==========================================================================
+   Night 2 — Phase 5 accessibility
+   ========================================================================== */
+/* Focus: plum ring on light backgrounds, gold ring on dark ones */
+#colophon :focus-visible, .fr-announce :focus-visible, .fr-hero :focus-visible, .fr-promo :focus-visible,
+#search-drawer :focus-visible, .fr-toast :focus-visible, .fr-cat:focus-visible { outline: 2px solid var(--fr-gold) !important; outline-offset: 3px; box-shadow: none !important; }
+a:focus-visible, .fr-bn__item:focus-visible { outline-offset: 3px; border-radius: 4px; }
+.fr-cat:focus-visible { outline-offset: -6px; }
+/* Larger touch-friendly radio/checkbox labels */
+.woocommerce-form__label-for-checkbox, .woocommerce-checkout #payment ul.payment_methods li label { cursor: pointer; }
+/* Screen-reader only helper */
+.fr-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
