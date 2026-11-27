@@ -422,7 +422,7 @@ input:focus, textarea:focus, select:focus {
 .fr-wish-btn.is-active { color: #c2416b; }
 .fr-wish-btn.is-active svg path { fill: currentColor; }
 .fr-wish-btn.fr-pop { animation: fr-bump .45s var(--fr-ease); }
-.fr-qv-btn span { display: none; }
+.fr-qv-btn > span:not(.fr-icon) { display: none; }
 @media (hover: hover) and (min-width: 768px) {
 	.fr-qv-btn { opacity: 0; transform: translateX(8px); }
 	li.product:hover .fr-qv-btn, .fr-qv-btn:focus-visible { opacity: 1; transform: none; }
@@ -644,7 +644,7 @@ html.fr-lock, html.fr-lock body { overflow: hidden; }
 	body.fr-sticky-visible .fr-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
 	.scroll-up-wrap, #kt-scroll-up { display: none !important; }
 }
-body.woocommerce-checkout .fr-float-msg, body.woocommerce-cart .fr-float-msg { opacity: .9; }
+body.woocommerce-checkout .fr-float-msg, body.woocommerce-cart .fr-float-msg { display: none; }
 
 /* ==========================================================================
    Wishlist page
@@ -755,3 +755,55 @@ body.woocommerce-checkout .fr-float-msg, body.woocommerce-cart .fr-float-msg { o
 .woocommerce-cart .entry-content.single-content, .woocommerce-checkout .entry-content.single-content, .woocommerce-account .entry-content.single-content, body.page:not(.home) .entry-content.single-content {
 	max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: clamp(1rem, 4vw, 2rem); padding-right: clamp(1rem, 4vw, 2rem); box-sizing: border-box;
 }
+
+
+/* ==========================================================================
+   Night 2 — Phase 1 UX audit fixes
+   ========================================================================== */
+/* (2) Show the product gallery immediately instead of waiting for JS (faster LCP, no blank screen) */
+.woocommerce-product-gallery { opacity: 1 !important; }
+
+/* (3) Shorter page title band */
+.entry-hero-container-inner .entry-header { min-height: 0 !important; padding: clamp(1.6rem, 4vw, 3rem) 1rem !important; }
+.entry-hero .entry-hero-container-inner { min-height: 0 !important; }
+.entry-hero h1 { margin: 0; font-size: clamp(2rem, 1.6rem + 2vw, 3rem); }
+@media (max-width: 767px) { .entry-hero-container-inner .entry-header { padding: 1.4rem 1rem !important; } }
+
+/* (4) Floating Messenger: compact round button, label shows on hover (desktop) */
+.fr-float-msg { width: 56px; height: 56px; padding: 0; justify-content: center; gap: 0; }
+.fr-float-msg__label {
+	position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%); white-space: nowrap;
+	background: var(--fr-plum-dark); color: #fff; font-size: .8rem; padding: .45em .8em; border-radius: 6px;
+	opacity: 0; pointer-events: none; transition: opacity .2s var(--fr-ease), transform .2s var(--fr-ease);
+}
+@media (hover: hover) { .fr-float-msg:hover .fr-float-msg__label, .fr-float-msg:focus-visible .fr-float-msg__label { opacity: 1; transform: translate(0, -50%); } }
+
+/* (7) Tap targets ≥ 44 px */
+.header-cart-button, .search-toggle-open, .menu-toggle-open, .fr-wish-link { min-width: 44px; min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+.fr-wish-btn, .fr-qv-btn { width: 40px; height: 40px; position: relative; }
+.fr-wish-btn::after, .fr-qv-btn::after { content: ""; position: absolute; inset: -4px; }
+.fr-wish-btn--single::after { content: none; }
+.fr-wish-btn--single { min-height: 44px; }
+.woocommerce ul.products li.product .button, .fr-wishlist-page ul.products li.product .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.fr-slider__btn { width: 44px; height: 44px; }
+.fr-link-arrow { min-height: 44px; padding-bottom: 0; border-bottom: 0; background: linear-gradient(var(--fr-gold), var(--fr-gold)) left calc(50% + .75em) / 100% 1px no-repeat; }
+.fr-size-guide-btn { min-height: 44px; margin-bottom: .4rem; }
+.single-product form.cart .quantity .minus, .single-product form.cart .quantity .plus { min-width: 44px; min-height: 52px; }
+.woocommerce-ordering select, .orderby { min-height: 44px; }
+#colophon ul li { padding: 0; }
+#colophon ul li a { display: inline-flex; align-items: center; min-height: 40px; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-color: var(--fr-plum); vertical-align: middle; }
+.kadence-shop-top-row .kadence-product-toggle-container, .kadence-toggle-shop-layout { display: none !important; }
+
+/* (8) Minimum readable text */
+.fr-badge, .woocommerce span.onsale { font-size: .72rem !important; }
+.header-cart-wrap .header-cart-button .header-cart-total, .fr-wish-link .fr-wish-count { font-size: .72rem; min-width: 20px; height: 20px; line-height: 20px; }
+.product_meta { font-size: .85rem !important; }
+.product_meta > span, .product_meta a { font-size: .85rem !important; }
+/* (13) hide internal tag + SKU from customers */
+.product_meta .tagged_as, .product_meta .sku_wrapper { display: none !important; }
+
+/* (10) Product tabs: one line, scroll if needed */
+.woocommerce div.product .woocommerce-tabs ul.tabs { flex-wrap: nowrap; scrollbar-width: none; }
+.woocommerce div.product .woocommerce-tabs ul.tabs::-webkit-scrollbar { display: none; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li a { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
