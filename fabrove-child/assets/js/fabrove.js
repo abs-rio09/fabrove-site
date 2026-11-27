@@ -80,7 +80,11 @@
 				fetch(cfg.storeApi + '?per_page=6&search=' + encodeURIComponent(q), ctrl ? { signal: ctrl.signal } : {})
 					.then(function (r) { return r.json(); })
 					.then(function (items) {
-						if (!Array.isArray(items) || !items.length) { list.innerHTML = '<li class="fr-lr-empty">' + esc(cfg.i18n.noResults) + '</li>'; return; }
+						if (!Array.isArray(items) || !items.length) {
+							list.innerHTML = '<li class="fr-lr-empty"><strong>' + esc(cfg.i18n.noResults) + '</strong><span>Try: ' +
+								['Kurti', 'Saree', 'Three Piece'].map(function (w) { return '<a href="' + esc(cfg.shopUrl + '?s=' + encodeURIComponent(w) + '&post_type=product') + '">' + w + '</a>'; }).join(' · ') + '</span></li>';
+							return;
+						}
 						var html = items.map(function (p) {
 							var img = p.images && p.images[0] ? (p.images[0].thumbnail || p.images[0].src) : '';
 							return '<li><a href="' + esc(p.permalink) + '">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<img alt="">') +
@@ -267,7 +271,9 @@
 	function renderWishlist(page) {
 		var ids = wlGet();
 		if (!ids.length) {
-			page.innerHTML = '<div class="fr-wl-empty"><span class="fr-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><p>' + esc(cfg.i18n.wishEmpty) + '</p><a class="button" href="' + esc(cfg.shopUrl) + '">Shop now</a></div>';
+			page.innerHTML = '<div class="fr-empty"><div class="fr-empty__icon" aria-hidden="true"><span class="fr-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div>' +
+				'<h2 class="fr-empty__title">Your wishlist is empty</h2><p class="fr-empty__text">' + esc(cfg.i18n.wishEmpty) + '</p>' +
+				'<div class="fr-empty__actions"><a class="button fr-btn fr-btn--primary" href="' + esc(cfg.shopUrl) + '">Start shopping</a></div></div>';
 			return;
 		}
 		fetch(cfg.storeApi + '?per_page=60&include=' + ids.join(','))

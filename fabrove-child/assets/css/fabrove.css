@@ -807,3 +807,48 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 .woocommerce div.product .woocommerce-tabs ul.tabs { flex-wrap: nowrap; scrollbar-width: none; }
 .woocommerce div.product .woocommerce-tabs ul.tabs::-webkit-scrollbar { display: none; }
 .woocommerce div.product .woocommerce-tabs ul.tabs li a { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ==========================================================================
+   Night 2 — Phase 2 empty states, 404, coming soon
+   ========================================================================== */
+.fr-empty { max-width: 560px; margin: 1rem auto 2rem; text-align: center; padding: clamp(2rem, 6vw, 3.5rem) 1.5rem; background: #fff; border: 1px solid var(--fr-line); border-radius: var(--fr-radius-lg); animation: fr-fade-up .5s var(--fr-ease) both; }
+.fr-empty__icon { width: 72px; height: 72px; margin: 0 auto 1.1rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--fr-lilac-soft); color: var(--fr-plum); }
+.fr-empty__icon .fr-icon { width: 32px; height: 32px; }
+.fr-empty__title { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); margin: 0 0 .5rem; }
+.fr-empty__text { color: var(--fr-muted); margin: 0 auto 1.4rem; max-width: 44ch; }
+.fr-empty__actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+.fr-empty__actions .button { min-height: 48px; display: inline-flex; align-items: center; gap: .5em; }
+.fr-btn--ghost { background: transparent !important; color: var(--fr-plum) !important; }
+.fr-btn--ghost:hover { background: var(--fr-plum) !important; color: #fff !important; }
+.fr-btn--messenger { background: linear-gradient(135deg, #0a7cff, #a334fa) !important; border-color: transparent !important; color: #fff !important; }
+.fr-empty__chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.5rem; }
+.fr-empty__chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--fr-line); background: var(--fr-pearl); color: var(--fr-plum); text-decoration: none; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+.fr-empty__chips a:hover { background: var(--fr-plum); color: #fff; border-color: var(--fr-plum); }
+.woocommerce-no-products-found { display: none; }
+.cart-empty.woocommerce-info { display: none; }
+.return-to-shop { text-align: center; margin-top: -1rem; }
+.return-to-shop .button { min-height: 48px; }
+
+/* 404 */
+.fr-404 { padding: clamp(2.5rem, 8vw, 5rem) 1.25rem; text-align: center; }
+.fr-404__inner { max-width: 640px; margin: 0 auto; }
+.fr-404__code { font-family: var(--fr-font-head); font-size: clamp(6rem, 4rem + 10vw, 10rem); line-height: 1; margin: 0; color: transparent; -webkit-text-stroke: 1.5px var(--fr-gold); letter-spacing: .04em; }
+.fr-404__title { font-size: clamp(1.8rem, 1.4rem + 1.8vw, 2.6rem); margin: .4rem 0 .6rem; }
+.fr-404__text { color: var(--fr-muted); margin-bottom: 1.6rem; }
+.fr-404 .fr-search-form { margin: 0 auto 1.4rem; }
+.error404 .content-area { margin-top: 0; }
+
+/* branded search form */
+.fr-search-form { display: flex; max-width: 520px; background: #fff; border: 1px solid var(--fr-line); border-radius: 999px; padding: 4px; box-shadow: var(--fr-shadow-sm); }
+.fr-search-form .search-field { flex: 1; border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 1.1rem; min-height: 48px; font-size: 1rem; }
+.fr-search-form__btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--fr-plum); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; padding: 0; }
+.fr-search-form__btn:hover { background: var(--fr-plum-dark); }
+
+/* live search no results */
+.fr-live-results .fr-lr-empty { display: flex; flex-direction: column; gap: .4rem; align-items: center; }
+.fr-live-results .fr-lr-empty a { display: inline; padding: 0; color: var(--fr-plum); text-decoration: underline; text-decoration-color: var(--fr-gold); }
+
+/* coming soon (homepage, only when no products are public) */
+.fr-coming { text-align: center; background: linear-gradient(180deg, #fff, var(--fr-lilac-soft)); }
+.fr-coming .wp-block-buttons { justify-content: center; }
+.fr-coming h2 { margin-top: 0; }
