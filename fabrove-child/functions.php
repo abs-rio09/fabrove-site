@@ -65,38 +65,30 @@ function fabrove_icon( $name ) {
 require_once FABROVE_CHILD_DIR . '/inc/empty-states.php';
 require_once FABROVE_CHILD_DIR . '/inc/checkout.php';
 require_once FABROVE_CHILD_DIR . '/inc/mobile.php';
+require_once FABROVE_CHILD_DIR . '/inc/performance.php';
 
 /* -------------------------------------------------------------------------
  * Assets
  * ---------------------------------------------------------------------- */
 add_action( 'wp_enqueue_scripts', function () {
-	// Hind Siliguri for Bangla text (DM Sans + Cormorant are loaded by Kadence).
-	wp_enqueue_style(
-		'fabrove-bangla-font',
-		'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap',
-		array(),
-		null
-	);
-	wp_enqueue_style(
-		'fabrove-child',
-		FABROVE_CHILD_URI . '/assets/css/fabrove.css',
-		array( 'kadence-global' ),
-		FABROVE_CHILD_VER . '.' . filemtime( FABROVE_CHILD_DIR . '/assets/css/fabrove.css' )
-	);
+	// Minified build (scripts/build-theme.sh) unless SCRIPT_DEBUG is on. Fonts are self-hosted (see CSS @font-face).
+	$css = fabrove_asset( 'css/fabrove', 'css' );
+	wp_enqueue_style( 'fabrove-child', FABROVE_CHILD_URI . '/assets/' . $css, array( 'kadence-global' ), FABROVE_CHILD_VER . '.' . filemtime( FABROVE_CHILD_DIR . '/assets/' . $css ) );
 
 	$deps = array( 'jquery' );
 	if ( function_exists( 'is_woocommerce' ) ) {
 		$deps[] = 'wc-add-to-cart';
 		// Quick view can contain variable products, so the variation script is needed on listings.
-		if ( is_woocommerce() || is_front_page() ) {
+		if ( ( is_woocommerce() || is_front_page() ) && fabrove_has_public_products() ) {
 			wp_enqueue_script( 'wc-add-to-cart-variation' );
 		}
 	}
+	$js = fabrove_asset( 'js/fabrove', 'js' );
 	wp_enqueue_script(
 		'fabrove-child',
-		FABROVE_CHILD_URI . '/assets/js/fabrove.js',
+		FABROVE_CHILD_URI . '/assets/' . $js,
 		$deps,
-		FABROVE_CHILD_VER . '.' . filemtime( FABROVE_CHILD_DIR . '/assets/js/fabrove.js' ),
+		FABROVE_CHILD_VER . '.' . filemtime( FABROVE_CHILD_DIR . '/assets/' . $js ),
 		array( 'in_footer' => true, 'strategy' => 'defer' )
 	);
 	wp_localize_script( 'fabrove-child', 'FabRove', array(
@@ -115,13 +107,21 @@ add_action( 'wp_enqueue_scripts', function () {
 	) );
 }, 20 );
 
-// Preconnect to Google Fonts.
-add_filter( 'wp_resource_hints', function ( $urls, $relation ) {
-	if ( 'preconnect' === $relation ) {
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+/**
+ * Path of a theme asset, preferring the minified build.
+ *
+ * @param string $base e.g. 'css/fabrove'.
+ * @param string $ext  'css' or 'js'.
+ */
+function fabrove_asset( $base, $ext ) {
+	$min = $base . '.min.' . $ext;
+	if ( ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) && file_exists( FABROVE_CHILD_DIR . '/assets/' . $min ) ) {
+		return $min;
 	}
-	return $urls;
-}, 10, 2 );
+	return $base . '.' . $ext;
+}
+
+
 
 /* -------------------------------------------------------------------------
  * Announcement bar (above header)

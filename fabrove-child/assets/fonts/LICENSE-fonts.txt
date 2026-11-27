@@ -1,0 +1,2 @@
+Hind Siliguri by Indian Type Foundry — SIL Open Font License 1.1 (https://openfontlicense.org).
+Bengali subset (U+0980-09FE etc.), weights 400 and 600, downloaded from Google Fonts.
