@@ -4,10 +4,21 @@ Child theme of Kadence. Parent theme files are never edited; all custom code liv
 
 | File | Purpose |
 |---|---|
-| `style.css` | Theme header only (name, `Template: kadence`). Real styles are in `assets/css/fabrove.css`. |
-| `functions.php` | Loads the CSS/JS and the Bangla font, and adds the shop features: announcement bar, floating Messenger button, quick-view AJAX endpoint, size guide, sticky mobile add-to-cart bar, Messenger/WhatsApp order buttons, product-card badges, WebP image output. Also registers the homepage shortcodes. |
-| `assets/css/fabrove.css` | All styling: brand colour variables (overriding Kadence's palette), typography, buttons, header, homepage sections, product cards, filters, modals, product page, footer, mobile rules, reduced-motion support. |
-| `assets/js/fabrove.js` | Front-end interactions without extra libraries: live search, sliders, scroll reveal, quick view, AJAX add to cart, size guide popup, sticky add-to-cart bar, mobile filter drawer, wishlist (localStorage). |
+| `style.css` | Theme header only (name, `Template: kadence`). Real styles are in `assets/css/`. |
+| `functions.php` | Loads assets (minified build when present), announcement bar, floating Messenger button, quick-view AJAX endpoint (nonce-protected), size guide, sticky mobile add-to-cart bar, Messenger/WhatsApp order buttons, product-card badges, homepage shortcodes, WebP image output. Includes the `inc/` modules. |
+| `inc/empty-states.php` | "Coming soon" homepage logic (`fr-needs-products` / `fr-only-empty` block classes), empty shop/category/search/filter/cart states, branded search form. |
+| `inc/checkout.php` | Bangladesh checkout: field set and order, district/area labels, required mobile number with `01XXXXXXXXX` normalisation + validation, no separate shipping form. |
+| `inc/mobile.php` | Bottom navigation bar on phones (Home, Shop, Search, Wishlist, Cart) with live counts. |
+| `inc/performance.php` | Removes WooCommerce block checkout prefetch hints, jQuery Migrate, legacy head links and Google Fonts hints. |
+| `inc/seo.php` | Titles, meta descriptions, Open Graph/Twitter, JSON-LD (store, website, product enrichment), robots meta/robots.txt, sitemap tidy-up, PNG favicon. |
+| `template-parts/content/error-404.php` | Branded 404 page (overrides Kadence's template part). |
+| `assets/css/fabrove.css` | Source styles: design tokens (colour, spacing, type, motion), components, pages, accessibility, reduced motion. |
+| `assets/js/fabrove.js` | Source scripts: live search, sliders, reveal, quick view, AJAX add to cart, toasts, skeletons, size guide, sticky bar, filter drawer, wishlist, focus trap, phone validation. |
+| `assets/*/fabrove.min.*` | Minified build of the two files above — **regenerate with `scripts/build-theme.sh` after every edit**. |
+| `assets/fonts/` | Self-hosted Hind Siliguri (Bengali subset, 400/600, OFL). |
+
+The security hardening is **not** in the theme: it lives in `mu-plugins/fabrove-security.php` so it stays active
+whatever theme is used.
 
 ## Shortcodes
 
@@ -18,12 +29,20 @@ Child theme of Kadence. Parent theme files are never edited; all custom code liv
 | `[fabrove_trust]` / `[fabrove_trust compact="1"]` | Trust badges (delivery, COD, exchange, payment) |
 | `[fabrove_wishlist]` | Wishlist page content |
 
+## Homepage block classes
+
+| Class on a Group block | Effect |
+|---|---|
+| `fr-needs-products` | Block is removed while no product is published |
+| `fr-only-empty` | Block is shown only while no product is published |
+
 ## Settings (WP-CLI, no code edit needed)
 
 ```bash
-wp option update fabrove_messenger_url  "https://m.me/<your-page>"
+wp option update fabrove_messenger_url   "https://m.me/<your-page>"
 wp option update fabrove_whatsapp_number "<country code + number, digits only>"
-wp option update fabrove_announcements  "Message 1|Message 2|Message 3"
+wp option update fabrove_announcements   "Message 1|Message 2|Message 3"
+wp option update fabrove_og_image_id     <attachment ID of a 1200x630 share image>
 ```
 
-After changing theme files or settings, run `wp cache-enabler clear`.
+After changing theme files or settings: `scripts/build-theme.sh` (for CSS/JS), deploy, then `wp cache-enabler clear`.
