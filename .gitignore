@@ -1,8 +1,14 @@
+# Secrets — never commit
 .env
-.playwright-mcp/
 
-# Backup archives must never be committed
+# Local tooling output
+.playwright-mcp/
+node_modules/
+.DS_Store
+
+# Backup archives and database dumps must never be committed
 backups/
+wp-files-copy/
 *.sql
 *.sql.gz
 *.tar.gz
