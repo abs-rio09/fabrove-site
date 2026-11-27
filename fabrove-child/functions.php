@@ -66,6 +66,7 @@ require_once FABROVE_CHILD_DIR . '/inc/empty-states.php';
 require_once FABROVE_CHILD_DIR . '/inc/checkout.php';
 require_once FABROVE_CHILD_DIR . '/inc/mobile.php';
 require_once FABROVE_CHILD_DIR . '/inc/performance.php';
+require_once FABROVE_CHILD_DIR . '/inc/seo.php';
 
 /* -------------------------------------------------------------------------
  * Assets
