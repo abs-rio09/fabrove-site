@@ -302,9 +302,38 @@
 			}).catch(function () {});
 	}
 
+	/* ---------------- Mobile bottom nav: search opens the Kadence search drawer ---------------- */
+	d.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-fr-open-search]'); if (!b) return;
+		var t = qs('.search-toggle-open'); if (!t) return;
+		e.preventDefault(); t.click();
+	});
+
+	/* ---------------- Checkout: live Bangladeshi mobile number check ---------------- */
+	function bnToEn(v) { return v.replace(/[০-৯]/g, function (c) { return String(c.charCodeAt(0) - 2534); }); }
+	function normPhone(v) { var n = bnToEn(v || '').replace(/\D+/g, ''); if (n.indexOf('880') === 0) n = n.slice(2); return n; }
+	function initPhone() {
+		var input = qs('#billing_phone'); if (!input || input.dataset.frPhone) return;
+		input.dataset.frPhone = '1'; input.setAttribute('autocomplete', 'tel');
+		var row = input.closest('.form-row'), msg = d.createElement('span');
+		msg.className = 'fr-field-msg'; msg.id = 'fr-phone-msg'; msg.setAttribute('aria-live', 'polite');
+		input.setAttribute('aria-describedby', (input.getAttribute('aria-describedby') || '') + ' fr-phone-msg');
+		(row || input.parentNode).appendChild(msg);
+		function check(final) {
+			var n = normPhone(input.value), ok = /^01[3-9]\d{8}$/.test(n);
+			if (!input.value.trim()) { msg.textContent = ''; row && row.classList.remove('fr-invalid', 'fr-valid'); return; }
+			if (ok) { msg.textContent = '✓ ' + n; row && row.classList.add('fr-valid'); row && row.classList.remove('fr-invalid'); input.setAttribute('aria-invalid', 'false'); }
+			else if (final || n.length >= 11) { msg.textContent = 'Enter an 11-digit number like 01XXXXXXXXX'; row && row.classList.add('fr-invalid'); row && row.classList.remove('fr-valid'); input.setAttribute('aria-invalid', 'true'); }
+			else { msg.textContent = ''; row && row.classList.remove('fr-invalid', 'fr-valid'); }
+		}
+		input.addEventListener('input', function () { check(false); });
+		input.addEventListener('blur', function () { check(true); if (/^01[3-9]\d{8}$/.test(normPhone(input.value))) input.value = normPhone(input.value); });
+	}
+	if ($) { $(d.body).on('updated_checkout init_checkout', initPhone); }
+
 	/* ---------------- Header: open cart drawer is handled by Kadence; keep wish count fresh ---------------- */
 	function init() {
-		initAnnounce(); initReveal(); initSliders(); initLiveSearch(); initStickyATC(); initFilters();
+		initAnnounce(); initReveal(); initSliders(); initLiveSearch(); initStickyATC(); initFilters(); initPhone();
 		updateWishCount(); syncWishButtons(d);
 		var page = qs('[data-fr-wishlist-page]'); if (page) renderWishlist(page);
 	}
