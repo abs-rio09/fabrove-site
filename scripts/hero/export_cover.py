@@ -22,7 +22,7 @@ def block(cls):
 # ribbons keep their drawn-in gold edge (no clip animation in a static file)
 waves = [block("fr-silk__wave fr-silk__wave--%d" % i) for i in (1, 2, 3)]
 waves[0] = re.sub(r'<clipPath id="frOrnaReveal">.*?</clipPath>', "", waves[0], flags=re.S).replace(' clip-path="url(#frOrnaReveal)"', "")
-STITCH = 'fill="none" stroke="#39243F" stroke-opacity=".2" stroke-dasharray="5 7" stroke-linecap="round"'
+STITCH = 'fill="none" stroke="#39243F" stroke-opacity=".25" stroke-dasharray="5 7" stroke-linecap="round" vector-effect="non-scaling-stroke"'
 waves = [w.replace('class="fr-orna__stitch"', STITCH).replace(' class="fr-orna__gold"', "") for w in waves]
 motif = block("fr-silk__motif")
 
@@ -38,12 +38,13 @@ sparks = [(.34, .18, 2.5), (.09, .30, 2.5), (.40, .62, 2.5), (.14, .76, 2.5), (.
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <title>FabRove — Orna &amp; Beli</title>
+<style>.m path,.m circle{{vector-effect:non-scaling-stroke}}</style>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2=".45"><stop offset="0" stop-color="#F7F3EF"/><stop offset=".34" stop-color="#F7F3EF"/><stop offset=".66" stop-color="#F3E4E6"/><stop offset="1" stop-color="#E6D8E4"/></linearGradient>
-<radialGradient id="oL"><stop offset="0" stop-color="#D8C8D9" stop-opacity=".85"/><stop offset="1" stop-color="#D8C8D9" stop-opacity="0"/></radialGradient>
-<radialGradient id="oB"><stop offset="0" stop-color="#F3D6DD" stop-opacity=".9"/><stop offset="1" stop-color="#F3E4E6" stop-opacity="0"/></radialGradient>
-<radialGradient id="oG"><stop offset="0" stop-color="#D2B07A" stop-opacity=".22"/><stop offset="1" stop-color="#D2B07A" stop-opacity="0"/></radialGradient>
-<radialGradient id="sp"><stop offset=".35" stop-color="#D2B07A"/><stop offset="1" stop-color="#D2B07A" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2=".45"><stop offset="0" stop-color="#F7F3EF"/><stop offset=".3" stop-color="#F7F3EF"/><stop offset=".64" stop-color="#EED5DA"/><stop offset="1" stop-color="#CDB4D1"/></linearGradient>
+<radialGradient id="oL"><stop offset="0" stop-color="#BE9EC6" stop-opacity=".75"/><stop offset="1" stop-color="#CDB4D1" stop-opacity="0"/></radialGradient>
+<radialGradient id="oB"><stop offset="0" stop-color="#EABAC8" stop-opacity=".8"/><stop offset="1" stop-color="#EED5DA" stop-opacity="0"/></radialGradient>
+<radialGradient id="oG"><stop offset="0" stop-color="#D2B07A" stop-opacity=".3"/><stop offset="1" stop-color="#D2B07A" stop-opacity="0"/></radialGradient>
+<radialGradient id="sp"><stop offset=".35" stop-color="#D9B97F"/><stop offset="1" stop-color="#D2B07A" stop-opacity="0"/></radialGradient>
 <linearGradient id="km" x1="0" y1="0" x2="1" y2=".18"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/></linearGradient>
 <mask id="kmask"><rect width="{W}" height="{H}" fill="url(#km)"/></mask>
 {kantha}
@@ -52,9 +53,9 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
 <circle cx="{W - 200}" cy="120" r="320" fill="url(#oL)"/>
 <circle cx="{round(W * .22 + 260)}" cy="{H - 40}" r="260" fill="url(#oB)"/>
 <circle cx="{round(W * .82 - 190)}" cy="{round(H * .3 + 190)}" r="190" fill="url(#oG)"/>
-<rect width="{W}" height="{H}" fill="url(#k)" opacity=".055" mask="url(#kmask)"/>
-''' + "".join(f'<svg x="{-W * .1:.0f}" y="0" width="{W * 1.2:.0f}" height="{H}" viewBox="0 0 1600 800" preserveAspectRatio="none">{w}</svg>\n' for w in waves) + f'''<svg x="{mx}" y="{my}" width="{m}" height="{m}" viewBox="-300 -300 600 600" opacity=".5">{motif}</svg>
-''' + "".join(f'<circle cx="{W * (1 - x):.0f}" cy="{H * y:.0f}" r="{r * 3}" fill="url(#sp)" opacity=".6"/>' for x, y, r in sparks) + "\n</svg>\n"
+<rect width="{W}" height="{H}" fill="url(#k)" opacity=".08" mask="url(#kmask)"/>
+''' + "".join(f'<svg x="{-W * .1:.0f}" y="0" width="{W * 1.2:.0f}" height="{H}" viewBox="0 0 1600 800" preserveAspectRatio="none">{w}</svg>\n' for w in waves) + f'''<svg x="{mx}" y="{my}" width="{m}" height="{m}" viewBox="-300 -300 600 600" opacity=".85" class="m">{motif}</svg>
+''' + "".join(f'<circle cx="{W * (1 - x):.0f}" cy="{H * y:.0f}" r="{r * 3.6:.1f}" fill="url(#sp)" opacity=".8"/>' for x, y, r in sparks) + "\n</svg>\n"
 
 # <use href> -> also xlink:href for older SVG viewers
 svg = re.sub(r'<use href="', '<use xlink:href="', svg)
