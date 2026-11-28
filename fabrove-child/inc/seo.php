@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function fabrove_seo_default_description() {
-	return __( 'FabRove — elegant three piece, kurti and saree for women in Bangladesh. Cash on Delivery all over Bangladesh, bKash/Nagad/Rocket accepted. Inside Dhaka ৳70 delivery.', 'fabrove-child' );
+	return __( 'FabRove — elegant three piece, kurti and saree for women in Bangladesh. Cash on Delivery nationwide, bKash/Nagad/Rocket accepted. Inside Dhaka ৳70 delivery.', 'fabrove-child' );
 }
 
 function fabrove_seo_clean( $text, $len = 158 ) {

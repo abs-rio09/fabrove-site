@@ -369,9 +369,25 @@
 	}
 	if ($) { $(d.body).on('updated_checkout init_checkout', initPhone); }
 
+	/* ---------------- Account card: no double submit, focus the first error (show/hide password comes from WooCommerce) ---------------- */
+	function initAuth() {
+		var card = qs('.fr-auth'); if (!card) return;
+		qsa('.fr-auth__form', card).forEach(function (form) {
+			form.addEventListener('submit', function (e) {
+				var btn = qs('.fr-auth__btn', form);
+				if (form.getAttribute('data-sending')) { e.preventDefault(); return; }
+				form.setAttribute('data-sending', '1');
+				if (btn) { btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-busy'); }
+			});
+		});
+		window.addEventListener('pageshow', function (e) { if (e.persisted) qsa('.fr-auth__form', card).forEach(function (f) { f.removeAttribute('data-sending'); var b = qs('.fr-auth__btn', f); if (b) { b.removeAttribute('aria-busy'); b.classList.remove('is-busy'); } }); });
+		var bad = qs('.fr-auth [aria-invalid="true"]', card);
+		if (bad) bad.focus();
+	}
+
 	/* ---------------- Header: open cart drawer is handled by Kadence; keep wish count fresh ---------------- */
 	function init() {
-		initAnnounce(); initReveal(); initHeroSilk(); initSliders(); initLiveSearch(); initStickyATC(); initFilters(); initPhone();
+		initAnnounce(); initReveal(); initHeroSilk(); initSliders(); initLiveSearch(); initStickyATC(); initFilters(); initPhone(); initAuth();
 		updateWishCount(); syncWishButtons(d);
 		var page = qs('[data-fr-wishlist-page]'); if (page) renderWishlist(page);
 	}

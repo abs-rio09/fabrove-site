@@ -64,6 +64,13 @@ function fabrove_icon( $name ) {
 
 require_once FABROVE_CHILD_DIR . '/inc/empty-states.php';
 require_once FABROVE_CHILD_DIR . '/inc/checkout.php';
+require_once FABROVE_CHILD_DIR . '/inc/account/core.php';
+require_once FABROVE_CHILD_DIR . '/inc/account/login.php';
+require_once FABROVE_CHILD_DIR . '/inc/account/register.php';
+require_once FABROVE_CHILD_DIR . '/inc/account/dashboard.php';
+if ( is_admin() ) {
+	require_once FABROVE_CHILD_DIR . '/inc/account/admin.php';
+}
 require_once FABROVE_CHILD_DIR . '/inc/mobile.php';
 require_once FABROVE_CHILD_DIR . '/inc/performance.php';
 require_once FABROVE_CHILD_DIR . '/inc/seo.php';

@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased (2026-11-28 evening) — Customer accounts + audit fixes (not committed yet)
+
+- Customer accounts (Aarong-style flow, own code in `fabrove-child/inc/account/`):
+  login 1/2 (email or mobile) → 2/2 password, or → sign-up 1/2 (name, mobile, email; at least one) → 2/2 password.
+  Mobile login in any format (01…, +880…, 880…, Bangla digits). Duplicate checks, honeypot, rate limits
+  (lookup 10/10 min, sign-up 5/h per IP), Limit Login Attempts still applies with a clear lockout message.
+  Mobile-only accounts get an internal `.invalid` email that never receives mail and never shows anywhere.
+- Permanent Customer IDs (FR-000001…), shown in My Account and wp-admin → Users (column + search).
+- My Account: sidebar (Account Information, Address Book, Order History, Wishlist, Logout, Need help → Messenger),
+  Account Information card, edit with mobile + date of birth, one "Delivery address", local greeting instead of Gravatar.
+- Forgot / reset password pages use the same card. Login pages skip WooCommerce's select library.
+- Fixes: one `<h1>` on account pages, default meta description ≤ 160 chars, wishlist layout shift on phones.
+- Templates overridden: myaccount/form-login, dashboard, form-edit-account, form-lost-password,
+  lost-password-confirmation, form-reset-password (versions match WooCommerce 11.3.1).
+- New: `scripts/deploy-theme.sh` (build → copy → clear cache → verify with curl).
+
 ## 2026-11-28 — Homepage: tighter hero and category spacing; bolder menu
 
 - Hero padding: 56 px top / 48 px bottom at 1440 (was 91 / 91), 32 / 32 px on phones. Inside the hero the
