@@ -301,7 +301,18 @@ input:focus, textarea:focus, select:focus {
 .fr-hero p { color: var(--fr-lilac); font-size: 1.1rem; }
 .fr-hero .fr-eyebrow { color: var(--fr-gold) !important; }
 .fr-hero .wp-block-buttons { margin-top: 1.8rem; gap: .8rem; }
-.fr-hero .wp-block-button.is-style-outline .wp-block-button__link { color: var(--fr-pearl); border-color: rgba(247, 243, 239, .6); }
+/* Hero outline button: light on the dark hero; hover fills Pearl with plum text (AA both states). */
+.fr-hero .wp-block-button.is-style-outline .wp-block-button__link,
+.fr-hero .wp-block-button.is-style-outline .wp-block-button__link:visited {
+	color: var(--fr-pearl); background: rgba(42, 26, 47, .72); border: 2px solid var(--fr-pearl);
+	-webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.fr-hero .wp-block-button.is-style-outline .wp-block-button__link:hover,
+.fr-hero .wp-block-button.is-style-outline .wp-block-button__link:focus-visible,
+.fr-hero .wp-block-button.is-style-outline .wp-block-button__link:active {
+	color: var(--fr-plum-dark); background: var(--fr-pearl); border-color: var(--fr-pearl);
+}
+.fr-hero .wp-block-button.is-style-outline .wp-block-button__link:focus-visible { outline: 2px solid var(--fr-gold); outline-offset: 3px; }
 .fr-hero__content > * { animation: fr-fade-up .6s var(--fr-ease) both; }
 .fr-hero__content > *:nth-child(2) { animation-delay: .08s; }
 .fr-hero__content > *:nth-child(3) { animation-delay: .16s; }
