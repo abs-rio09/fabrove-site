@@ -199,6 +199,10 @@ input:focus, textarea:focus, select:focus {
 /* Logo — "Stitch Seal" mark + wordmark (inc/branding.php).
    Mark centre = wordmark x-height centre: with line-height 1, Cormorant's x-height
    centre sits .1255em below the line-box centre ((asc .924 - desc .287 - xh .386) / 2). */
+/* DM Sans 500 for the menus. Kadence self-hosts DM Sans as ONE variable file (wght 100–1000) but only
+   registers it as 400 and 700, so weight 500 rendered as 400. Same file Kadence preloads → no extra download.
+   If Kadence ever renames it (wp-content/fonts/dm-sans/), menus simply fall back to 400. */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(../../../../fonts/dm-sans/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "FabRove Logo R"; font-style: italic; font-weight: 600; font-display: swap; src: url(../fonts/cormorant-garamond-600italic-R.woff2) format("woff2"); unicode-range: U+0052; }
 .site-branding a.fr-logo, .fr-logo {
 	--fr-mark: 44px; --fr-word: 30px;
@@ -223,9 +227,9 @@ input:focus, textarea:focus, select:focus {
 	#mobile-header .site-header-main-section-center { justify-content: flex-start; padding-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .fr-logo { transition: none; } }
-.main-navigation .primary-menu-container > ul > li.menu-item > a {
+.site-header .main-navigation .primary-menu-container > ul > li.menu-item > a {
 	font-size: .82rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
-	color: var(--fr-text); position: relative;
+	color: var(--fr-plum); position: relative;
 }
 .main-navigation .primary-menu-container > ul > li.menu-item > a::after {
 	content: ""; position: absolute; left: 50%; right: 50%; bottom: .6em; height: 1px;
@@ -276,8 +280,8 @@ input:focus, textarea:focus, select:focus {
 #mobile-drawer .drawer-inner { background: var(--fr-pearl); color: var(--fr-text); }
 #mobile-drawer .drawer-header .drawer-toggle { color: var(--fr-plum); }
 #mobile-drawer .mobile-navigation ul li > a, #mobile-drawer .mobile-navigation ul li .drawer-nav-drop-wrap {
-	font-family: var(--fr-font-head); font-size: 1.45rem; font-weight: 600; color: var(--fr-plum);
-	border-bottom: 1px solid var(--fr-line) !important; padding: .7em 0;
+	font-family: var(--fr-font-body); font-size: .95rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--fr-plum);
+	border-bottom: 1px solid var(--fr-line) !important; padding: 1em 0; /* same look as the desktop menu; rows stay ≥ 48px */
 }
 #mobile-drawer .mobile-html { margin-top: 1.5rem; font-size: .9rem; }
 .fr-drawer-extra a { display: flex; align-items: center; gap: .6em; padding: .55em 0; text-decoration: none; }
@@ -319,11 +323,17 @@ input:focus, textarea:focus, select:focus {
 /* centred section headings: eyebrow sits right on top of its heading (theme default h2 margin-top is 1.5em) */
 .fr-section .fr-eyebrow + .wp-block-heading { margin-top: 0; } /* keeps its .5em bottom margin so text below breathes */
 .fr-section .wp-block-heading + .fr-divider { margin-top: 0; }
+/* centred section heads: eyebrow → heading 8px, heading → divider 12px, divider → content 28px (phones 6/10/24) */
+.fr-section .fr-eyebrow { margin-bottom: .5rem !important; }
+.fr-section .wp-block-heading:has(+ .fr-divider) { margin-bottom: .75rem; }
+.entry-content .fr-section hr.fr-divider { margin-bottom: 1.75rem; }
+/* hero → first section: 40px desktop, 28px phones */
+.fr-hero + .fr-section { padding-top: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); }
 
 /* Hero — "Silk & Stitch": light animated background (template-parts/hero-silk.html, inc/hero.php).
    Pure CSS + inline SVG. Only transform/opacity animate; paused off-screen (fabrove.js) and
    stopped for prefers-reduced-motion. Text sits on the pearl side of the gradient (AA ≥ 4.7:1). */
-.fr-hero.wp-block-cover { min-height: 0 !important; overflow: hidden; padding: clamp(2.25rem, 1.2rem + 5vw, 6.25rem) 1.25rem; align-items: center; isolation: isolate; } /* height = content + padding (≈ 580px at 1440) */
+.fr-hero.wp-block-cover { min-height: 0 !important; overflow: hidden; padding: clamp(2rem, 1.2rem + 2.6vw, 3.5rem) 1.25rem clamp(2rem, 1.3rem + 1.9vw, 3rem); align-items: center; isolation: isolate; } /* content + 56px top / 48px bottom at 1440 */
 .fr-hero .wp-block-cover__background {
 	background: linear-gradient(115deg, #F7F3EF 0%, #F7F3EF 30%, #EED5DA 64%, #CDB4D1 100%) !important;
 	opacity: 1 !important;
@@ -359,7 +369,7 @@ input:focus, textarea:focus, select:focus {
 .fr-orna__stitch { fill: none; stroke: #39243F; stroke-opacity: .25; stroke-width: 1; stroke-dasharray: 5 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* right-side line drawing: stitch ring + paisley in deep gold */
-.fr-silk__motif { width: 480px; height: 480px; top: 50%; right: max(3vw, calc(50% - 620px)); margin-top: -240px; opacity: .85; animation: fr-silk-sway 40s ease-in-out infinite alternate; }
+.fr-silk__motif { width: 420px; height: 420px; top: 50%; right: max(3vw, calc(50% - 600px)); margin-top: -210px; opacity: .85; animation: fr-silk-sway 40s ease-in-out infinite alternate; }
 
 /* gold shimmer dots (opacity only) */
 .fr-silk__sparks { inset: 0; will-change: auto; }
@@ -392,7 +402,8 @@ input:focus, textarea:focus, select:focus {
 .fr-hero h1 em { font-style: italic; color: #6B5126; font-weight: 500; } /* deep bronze-gold: ≥ 4.8:1 even over the lilac glow (#A8854F is only 3.1:1 on pearl) */
 .fr-hero p { color: var(--fr-text); font-size: 1.1rem; }
 .fr-hero .fr-eyebrow { color: var(--fr-plum) !important; }
-.fr-hero .wp-block-buttons { margin-top: 1.8rem; gap: .8rem; }
+.fr-hero .wp-block-buttons { margin-top: 1.5rem; gap: .8rem; }
+.fr-hero__content p:not(.fr-eyebrow), .fr-hero .wp-block-buttons { margin-bottom: 0; } /* the 24px margin-tops set the rhythm (theme's 32px bottoms were collapsing over them) */
 .fr-hero .fr-btn-gold .wp-block-button__link,
 .fr-hero .fr-btn-gold .wp-block-button__link:visited { background: var(--fr-plum); border: 2px solid var(--fr-plum); color: var(--fr-pearl); }
 .fr-hero .fr-btn-gold .wp-block-button__link:hover,
@@ -407,7 +418,7 @@ input:focus, textarea:focus, select:focus {
 .fr-hero__content > *:nth-child(4) { animation-delay: .24s; }
 .fr-hero__content > *:nth-child(5) { animation-delay: .32s; }
 @keyframes fr-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.fr-hero__chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem !important; }
+.fr-hero__chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem !important; }
 .fr-hero__chips span { font-size: .78rem; color: var(--fr-plum); border: 1px solid var(--fr-lilac); padding: .35em .9em; border-radius: 999px; background: rgba(255, 255, 255, .6); }
 .fr-scroll-cue { position: absolute; left: 50%; bottom: 1.4rem; width: 22px; height: 36px; border: 1.5px solid rgba(57,36,63,.35); border-radius: 12px; transform: translateX(-50%); }
 .fr-scroll-cue::after { content: ""; position: absolute; top: 7px; left: 50%; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--fr-gold); animation: fr-scroll 1.8s infinite; }
@@ -420,7 +431,7 @@ input:focus, textarea:focus, select:focus {
 }
 /* phones: content-height hero, decoration behind the text at low strength */
 @media (max-width: 767px) {
-	.fr-hero.wp-block-cover { min-height: 0 !important; align-items: center; padding-top: 2.25rem; padding-bottom: 2.5rem; }
+	.fr-hero.wp-block-cover { min-height: 0 !important; align-items: center; padding-top: 2rem; padding-bottom: 2rem; }
 	.fr-hero .wp-block-cover__background { background: linear-gradient(160deg, #F7F3EF 0%, #F7F3EF 40%, #EED5DA 76%, #CDB4D1 100%) !important; }
 	.fr-silk__motif { width: 200px; height: 200px; top: -124px; bottom: auto; right: -80px; margin-top: 0; opacity: .6; } /* ring stays above the heading (lowest point y≈80px) */
 	.fr-silk__orb--lilac { width: 380px; height: 380px; top: -150px; right: -150px; }
@@ -431,6 +442,9 @@ input:focus, textarea:focus, select:focus {
 	.fr-hero__content::before { display: none; } /* phones pass AA without it (worst 5.1:1); keeps the colour visible */
 	.fr-silk__stitch { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 70%); mask-image: linear-gradient(180deg, transparent 0%, #000 70%); }
 	.fr-hero p { font-size: 1rem; }
+	.fr-section .fr-eyebrow { margin-bottom: .375rem !important; }
+	.fr-section .wp-block-heading:has(+ .fr-divider) { margin-bottom: .625rem; }
+	.entry-content .fr-section hr.fr-divider { margin-bottom: 1.5rem; }
 	.fr-hero .wp-block-buttons .wp-block-button { flex: 1 1 auto; }
 	.fr-hero .wp-block-buttons .wp-block-button__link { width: 100%; }
 }

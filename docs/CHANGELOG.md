@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-28 — Homepage: tighter hero and category spacing; bolder menu
+
+- Hero padding: 56 px top / 48 px bottom at 1440 (was 91 / 91), 32 / 32 px on phones. Inside the hero the
+  buttons and chips sit 24 px apart (the theme's 32 px bottom margins were collapsing over them).
+  Hero height at 1440×900: 562 → 468 px; 390×844: 553 → 525 px.
+- Hero art: desktop ring 480 → 420 px, still fully inside the hero; ribbons still sweep the bottom edge.
+- Hero → "Shop by category": 64 → 40 px desktop, 40 → 28 px phones.
+- Section heads: eyebrow → heading 8 px, heading → divider 12 px, divider → content 28 px (phones 6 / 10 / 24).
+- Result: 1440×900 cards start at 745 px (155 px of image visible; was 878). 390×844 "Find your style" at
+  679–712 px, above the bottom nav.
+- Menu: DM Sans 500, plum #39243F (was rendering 400, #29252B). Kadence registers its self-hosted variable
+  DM Sans file only as 400/700; the child theme now registers the same file as 500 (no extra download).
+  Mobile drawer menu matches: DM Sans 500, uppercase, .14em, plum, 15 px, 56 px rows. Gold active underline kept.
+- Checks: CLS 0 at 360/390/768/1440, no horizontal scroll, reduced motion stops all animation, no JS errors.
+  Hero text contrast (worst pixel): eyebrow 4.8, italic 4.7 (large), paragraph 7.3, chips 6.6, buttons 11+.
+- Screenshots and sheets: `~/Fabrove/brand/screenshots/spacing-2/`.
+
 ## 2026-11-28 — Homepage: tighter section spacing
 
 - Hero fits its content instead of `min(86vh, 760px)`: padding `clamp(2.25rem, 1.2rem + 5vw, 6.25rem)`.
