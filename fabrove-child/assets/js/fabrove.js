@@ -47,6 +47,12 @@
 		els.forEach(function (e) { io.observe(e); });
 	}
 
+	/* ---------------- Hero "Silk & Stitch": pause the background animation off-screen ---------------- */
+	function initHeroSilk() {
+		var hero = qs('.fr-hero'); if (!hero || !qs('.fr-silk', hero) || !('IntersectionObserver' in window)) return;
+		new IntersectionObserver(function (en) { hero.classList.toggle('is-offscreen', !en[0].isIntersecting); }).observe(hero);
+	}
+
 	/* ---------------- Sliders ---------------- */
 	function initSliders() {
 		qsa('[data-fr-slider]').forEach(function (s) {
@@ -365,7 +371,7 @@
 
 	/* ---------------- Header: open cart drawer is handled by Kadence; keep wish count fresh ---------------- */
 	function init() {
-		initAnnounce(); initReveal(); initSliders(); initLiveSearch(); initStickyATC(); initFilters(); initPhone();
+		initAnnounce(); initReveal(); initHeroSilk(); initSliders(); initLiveSearch(); initStickyATC(); initFilters(); initPhone();
 		updateWishCount(); syncWishButtons(d);
 		var page = qs('[data-fr-wishlist-page]'); if (page) renderWishlist(page);
 	}

@@ -68,6 +68,7 @@ require_once FABROVE_CHILD_DIR . '/inc/mobile.php';
 require_once FABROVE_CHILD_DIR . '/inc/performance.php';
 require_once FABROVE_CHILD_DIR . '/inc/seo.php';
 require_once FABROVE_CHILD_DIR . '/inc/branding.php';
+require_once FABROVE_CHILD_DIR . '/inc/hero.php';
 
 /* -------------------------------------------------------------------------
  * Assets

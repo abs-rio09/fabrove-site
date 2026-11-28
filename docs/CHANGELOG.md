@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-28 — Hero: "Silk & Stitch" animated background
+
+- Homepage hero photo replaced by a light animated background: pearl → blush → lilac gradient, three
+  translucent silk waves (24–38 s drift), soft glow orbs, a faint nakshi-kantha running-stitch pattern (~5%),
+  twinkling gold dots, and a deep-gold stitch ring with a paisley line drawing on the right.
+  Pure CSS + inline SVG (`template-parts/hero-silk.html`, injected by `inc/hero.php`); only transform and
+  opacity animate; paused when the hero is off-screen; no animation with prefers-reduced-motion.
+- Text recoloured for the light background: plum eyebrow/heading/body, bronze-gold italic accent (#6B5126 —
+  #A8854F would be 3.1:1), solid plum + outline plum buttons, white chips with lilac border, plum focus ring.
+  Worst-case contrast measured on the rendered background: 4.8:1.
+- Phones: hero sized to its content (587 px at 390 wide instead of 624), drawing moves top-right behind the text
+  at low strength; tablet: drawing in the bottom-right corner.
+- Homepage preloads the Bangla font so the hero text no longer re-wraps on load (CLS at 390 px: 0.018 → 0).
+- Page weight: mobile +1.2 KB, desktop −42 KB (photo no longer loaded).
+- Database (not code): hero cover block on the Home page no longer uses the photo; the image stays in the
+  media library (attachment 24).
+
 ## 2026-11-28 — "Stitch Seal" logo
 
 - **Header (desktop + mobile):** seal mark (44 px desktop, 36 px mobile/tablet) + "Fab*R*ove" wordmark in

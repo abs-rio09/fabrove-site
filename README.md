@@ -50,7 +50,7 @@ Women's clothing e-commerce shop for Bangladesh — Three Piece, Kurti and Saree
 ├── fabrove-child/          # Kadence child theme
 │   ├── style.css
 │   ├── functions.php
-│   ├── inc/                # checkout, empty states, mobile nav, performance, SEO, branding modules
+│   ├── inc/                # checkout, empty states, mobile nav, performance, SEO, branding, hero modules
 │   ├── template-parts/     # branded 404
 │   └── assets/
 │       ├── css/            # fabrove.css (source) + fabrove.min.css (build)
