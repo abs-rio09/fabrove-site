@@ -344,6 +344,11 @@ input:focus, textarea:focus, select:focus {
 .fr-silk__wave--1 { animation: fr-silk-drift-a 38s ease-in-out infinite alternate; }
 .fr-silk__wave--2 { animation: fr-silk-drift-b 30s ease-in-out infinite alternate; }
 .fr-silk__wave--3 { animation: fr-silk-drift-a 24s ease-in-out -6s infinite alternate-reverse; }
+/* gold edge of the main orna draws in once (a clip rect grows with transform — no stroke animation) */
+.fr-orna__reveal { transform-box: fill-box; transform-origin: 100% 50%; animation: fr-orna-draw 2.2s var(--fr-ease) .5s both; }
+@keyframes fr-orna-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* kantha running stitch following the ribbons (screen-space dashes, so stretching never distorts them) */
+.fr-orna__stitch { fill: none; stroke: #39243F; stroke-opacity: .2; stroke-width: 1; stroke-dasharray: 5 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* right-side line drawing: stitch ring + paisley in deep gold */
 .fr-silk__motif { width: 560px; height: 560px; top: 50%; right: max(2vw, calc(50% - 640px)); margin-top: -280px; opacity: .5; animation: fr-silk-sway 40s ease-in-out infinite alternate; }
@@ -365,7 +370,7 @@ input:focus, textarea:focus, select:focus {
 @keyframes fr-silk-float-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(80px, -40px, 0); } }
 @keyframes fr-silk-sway { from { transform: rotate(-3deg) translate3d(0, 6px, 0); } to { transform: rotate(3deg) translate3d(0, -6px, 0); } }
 @keyframes fr-silk-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .95; } }
-.fr-hero.is-offscreen .fr-silk > *, .fr-hero.is-offscreen .fr-silk__sparks i { animation-play-state: paused; }
+.fr-hero.is-offscreen .fr-silk > *, .fr-hero.is-offscreen .fr-silk__sparks i, .fr-hero.is-offscreen .fr-orna__reveal { animation-play-state: paused; }
 
 /* text on the light background */
 .fr-hero__content { max-width: 620px; }
@@ -397,12 +402,13 @@ input:focus, textarea:focus, select:focus {
 /* tablet: drawing smaller, further right */
 @media (max-width: 1024px) {
 	.fr-silk__motif { width: 380px; height: 380px; top: auto; bottom: -130px; right: -110px; margin-top: 0; opacity: .35; } /* below/right of the text */
+	.fr-silk__wave--1 { left: 5%; } /* keeps the orna's gold edge clear of the heading on tablets */
 }
 /* phones: content-height hero, decoration behind the text at low strength */
 @media (max-width: 767px) {
 	.fr-hero.wp-block-cover { min-height: 0 !important; align-items: center; padding-top: 3.25rem; padding-bottom: 3.25rem; }
 	.fr-hero .wp-block-cover__background { background: linear-gradient(160deg, #F7F3EF 0%, #F7F3EF 45%, #F3E4E6 80%, #EADDE7 100%) !important; }
-	.fr-silk__motif { width: 300px; height: 300px; top: -70px; bottom: auto; right: -120px; margin-top: 0; opacity: .25; }
+	.fr-silk__motif { width: 200px; height: 200px; top: -110px; bottom: auto; right: -80px; margin-top: 0; opacity: .3; } /* ring stays above the heading (lowest point y≈80px) */
 	.fr-silk__orb--lilac { width: 380px; height: 380px; top: -150px; right: -150px; }
 	.fr-silk__orb--blush { width: 360px; height: 360px; bottom: -180px; left: -80px; }
 	.fr-silk__orb--gold { width: 240px; height: 240px; top: 8%; right: -60px; }
@@ -414,7 +420,7 @@ input:focus, textarea:focus, select:focus {
 	.fr-hero .wp-block-buttons .wp-block-button__link { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.fr-silk > *, .fr-silk__sparks i, .fr-hero__content > * { animation: none !important; }
+	.fr-silk > *, .fr-silk__sparks i, .fr-orna__reveal, .fr-hero__content > * { animation: none !important; }
 	.fr-silk__sparks i { opacity: .6; }
 }
 
