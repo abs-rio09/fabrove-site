@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 — Fixes
+
+- Hero "Follow on Facebook" button: Pearl text and border on a dark fill, Pearl fill with plum text on
+  hover/focus (AA: ≥ 11.8:1 normal, 14.8:1 hover).
+- Checkout: delivery charge updates as soon as the district is picked.
+- Shop setting (database, not code): Outside Dhaka delivery charge set to 130 BDT to match the site text.
+
 ## 2026-11-28 (night 2) — UX, performance, security and SEO pass
 
 - **UX audit fixes:** product gallery visible before JavaScript, 44 px tap targets, shorter page title bands,
