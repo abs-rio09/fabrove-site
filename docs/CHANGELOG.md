@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-28 — Homepage: tighter section spacing
+
+- Hero fits its content instead of `min(86vh, 760px)`: padding `clamp(2.25rem, 1.2rem + 5vw, 6.25rem)`.
+  Heights: 1440×900 760 → 562 px, 768 760 → 415 px, 390 613 → 553 px (no empty band under the trust chips).
+- Hero art: desktop ring 560 → 480 px (fully visible, ribbons still sweep the bottom); tablet ring 320 px
+  tucked into the bottom-right corner, clear of buttons and chips; phone ring 14 px higher.
+- One section rhythm: `--fr-section-y` = 40 px phones → 64 px desktop (was 48–96 px); removed the extra
+  32 px block gap between homepage sections.
+- "Find your style": eyebrow sits directly on the heading, divider closer; heading→cards 133 → 102 px (desktop).
+- Result: at 1440×900 "Shop by category" is at 747 px and "Find your style" at 776–824 px (above the fold;
+  before 1003 / 1098). Phone 390×844: eyebrow at 694 px (before 794).
+- Unchanged: colours, art, text, animation, header/announcement bar. CLS 0, reduced motion stops all
+  animation, no JS errors, no horizontal scroll at 360/390/768/1440.
+- Screenshots and before/after sheets: `~/Fabrove/brand/screenshots/spacing/`.
+
 ## 2026-11-28 — Hero: richer Orna & Beli colours
 
 - Base gradient deeper: Pearl #F7F3EF → blush #EED5DA → lilac #CDB4D1; glow orbs more saturated.

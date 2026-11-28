@@ -301,7 +301,10 @@ input:focus, textarea:focus, select:focus {
    ========================================================================== */
 .home .content-area { margin-top: 0; }
 .home .entry-content > * { margin-top: 0; }
-.fr-section { padding: clamp(3rem, 2rem + 4vw, 6rem) 1.25rem; }
+.fr-section { padding: var(--fr-section-y) 1.25rem; }
+/* One vertical rhythm for every homepage section: 40px phones → 64px desktop (top and bottom). */
+:root { --fr-section-y: clamp(2.5rem, 1.6rem + 2.8vw, 4rem); }
+.home .entry-content > .alignfull { margin-bottom: 0; } /* no extra 32px block gap: section padding is the only spacer */
 .fr-section--tint { background: var(--fr-lilac-soft); }
 .fr-section--white { background: #fff; }
 .fr-eyebrow {
@@ -312,12 +315,15 @@ input:focus, textarea:focus, select:focus {
 .fr-section-title { margin: 0; }
 .fr-section-sub { margin: .3rem 0 0; color: var(--fr-muted); }
 .fr-center { text-align: center; }
-.fr-divider { width: 56px; height: 1px; background: var(--fr-gold); margin: 1rem auto 2rem; border: 0; }
+.fr-divider { width: 56px; height: 1px; background: var(--fr-gold); margin: .9rem auto 1.75rem; border: 0; }
+/* centred section headings: eyebrow sits right on top of its heading (theme default h2 margin-top is 1.5em) */
+.fr-section .fr-eyebrow + .wp-block-heading { margin-top: 0; } /* keeps its .5em bottom margin so text below breathes */
+.fr-section .wp-block-heading + .fr-divider { margin-top: 0; }
 
 /* Hero — "Silk & Stitch": light animated background (template-parts/hero-silk.html, inc/hero.php).
    Pure CSS + inline SVG. Only transform/opacity animate; paused off-screen (fabrove.js) and
    stopped for prefers-reduced-motion. Text sits on the pearl side of the gradient (AA ≥ 4.7:1). */
-.fr-hero.wp-block-cover { min-height: min(86vh, 760px) !important; overflow: hidden; padding: 2rem 1.25rem; align-items: center; isolation: isolate; }
+.fr-hero.wp-block-cover { min-height: 0 !important; overflow: hidden; padding: clamp(2.25rem, 1.2rem + 5vw, 6.25rem) 1.25rem; align-items: center; isolation: isolate; } /* height = content + padding (≈ 580px at 1440) */
 .fr-hero .wp-block-cover__background {
 	background: linear-gradient(115deg, #F7F3EF 0%, #F7F3EF 30%, #EED5DA 64%, #CDB4D1 100%) !important;
 	opacity: 1 !important;
@@ -353,7 +359,7 @@ input:focus, textarea:focus, select:focus {
 .fr-orna__stitch { fill: none; stroke: #39243F; stroke-opacity: .25; stroke-width: 1; stroke-dasharray: 5 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* right-side line drawing: stitch ring + paisley in deep gold */
-.fr-silk__motif { width: 560px; height: 560px; top: 50%; right: max(2vw, calc(50% - 640px)); margin-top: -280px; opacity: .85; animation: fr-silk-sway 40s ease-in-out infinite alternate; }
+.fr-silk__motif { width: 480px; height: 480px; top: 50%; right: max(3vw, calc(50% - 620px)); margin-top: -240px; opacity: .85; animation: fr-silk-sway 40s ease-in-out infinite alternate; }
 
 /* gold shimmer dots (opacity only) */
 .fr-silk__sparks { inset: 0; will-change: auto; }
@@ -375,7 +381,7 @@ input:focus, textarea:focus, select:focus {
 .fr-hero.is-offscreen .fr-silk > *, .fr-hero.is-offscreen .fr-silk__sparks i, .fr-hero.is-offscreen .fr-orna__reveal { animation-play-state: paused; }
 
 /* text on the light background */
-.fr-hero__content { max-width: 620px; position: relative; }
+.fr-hero__content { max-width: 620px; position: relative; margin-bottom: 0 !important; }
 /* soft pearl glow behind the text column: keeps AA contrast over the richer art without lightening the art itself */
 .fr-hero__content::before {
 	content: ""; position: absolute; z-index: -1; inset: -30% -28% -30% -22%; pointer-events: none;
@@ -409,14 +415,14 @@ input:focus, textarea:focus, select:focus {
 
 /* tablet: drawing smaller, further right */
 @media (max-width: 1024px) {
-	.fr-silk__motif { width: 380px; height: 380px; top: auto; bottom: -130px; right: -110px; margin-top: 0; opacity: .7; } /* below/right of the text */
+	.fr-silk__motif { width: 320px; height: 320px; top: auto; bottom: -150px; right: -120px; margin-top: 0; opacity: .7; } /* bottom-right corner, clear of the buttons and chips */
 	.fr-silk__wave--1 { left: 5%; } /* keeps the orna's gold edge clear of the heading on tablets */
 }
 /* phones: content-height hero, decoration behind the text at low strength */
 @media (max-width: 767px) {
-	.fr-hero.wp-block-cover { min-height: 0 !important; align-items: center; padding-top: 3.25rem; padding-bottom: 3.25rem; }
+	.fr-hero.wp-block-cover { min-height: 0 !important; align-items: center; padding-top: 2.25rem; padding-bottom: 2.5rem; }
 	.fr-hero .wp-block-cover__background { background: linear-gradient(160deg, #F7F3EF 0%, #F7F3EF 40%, #EED5DA 76%, #CDB4D1 100%) !important; }
-	.fr-silk__motif { width: 200px; height: 200px; top: -110px; bottom: auto; right: -80px; margin-top: 0; opacity: .6; } /* ring stays above the heading (lowest point y≈80px) */
+	.fr-silk__motif { width: 200px; height: 200px; top: -124px; bottom: auto; right: -80px; margin-top: 0; opacity: .6; } /* ring stays above the heading (lowest point y≈80px) */
 	.fr-silk__orb--lilac { width: 380px; height: 380px; top: -150px; right: -150px; }
 	.fr-silk__orb--blush { width: 360px; height: 360px; bottom: -180px; left: -80px; }
 	.fr-silk__orb--gold { width: 240px; height: 240px; top: 8%; right: -60px; }
