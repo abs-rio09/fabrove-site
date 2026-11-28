@@ -86,6 +86,12 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
 		$b['billing_email']['priority'] = 90;
 		$b['billing_email']['class']    = array( 'form-row-wide' );
 	}
+	if ( isset( $b['billing_state'] ) ) {
+		// Recalculate the delivery charge as soon as the district is picked
+		// (WooCommerce otherwise waits until area + address are filled too).
+		$b['billing_state']['class']   = isset( $b['billing_state']['class'] ) ? (array) $b['billing_state']['class'] : array();
+		$b['billing_state']['class'][] = 'update_totals_on_change';
+	}
 	if ( isset( $fields['order']['order_comments'] ) ) {
 		$fields['order']['order_comments']['label']       = __( 'Note', 'fabrove-child' );
 		$fields['order']['order_comments']['placeholder'] = __( 'Delivery time, size question, anything else…', 'fabrove-child' );
