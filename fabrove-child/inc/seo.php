@@ -49,6 +49,13 @@ function fabrove_seo_context() {
 	}
 	$og_id   = (int) get_option( 'fabrove_og_image_id', 0 );
 	$default = $og_id ? wp_get_attachment_image_src( $og_id, 'full' ) : false;
+	// Share crawlers (older Facebook/WhatsApp) handle WebP previews badly: use the uploaded PNG/JPG original.
+	if ( $default && preg_match( '/\.webp$/i', $default[0] ) ) {
+		$orig = wp_get_original_image_url( $og_id );
+		if ( $orig && preg_match( '/\.(png|jpe?g)$/i', $orig ) ) {
+			$default[0] = $orig;
+		}
+	}
 	$ctx     = array(
 		'title' => wp_get_document_title(),
 		'desc'  => fabrove_seo_default_description(),

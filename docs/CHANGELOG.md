@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-28 — "Stitch Seal" logo
+
+- **Header (desktop + mobile):** seal mark (44 px desktop, 36 px mobile/tablet) + "Fab*R*ove" wordmark in
+  Cormorant Garamond 600, plum with a deep-gold (#A8854F) italic R; links home (`aria-label="FabRove home"`).
+  Mark centre aligned to the wordmark's x-height centre (measured within 0.8 px); gap = 0.3 × mark.
+  Hover opacity .85 (200 ms, off with reduced motion), 2 px focus outline. Header does not shrink on scroll
+  (Kadence sticky shrink is off), so the logo has no shrink animation.
+- **Phones (< 720 px):** logo sits left next to the menu button instead of centred — a centred mark +
+  wordmark would touch the search button at 360 px. Icons and menu are unchanged.
+- **Footer:** stacked lockup (mark centred above the wordmark, pearl + gold on plum) replaces the text brand.
+- **Favicon & app icons:** `favicon.svg` + exact PNGs (32, 180 opaque for iOS, 192, 512); 512 PNG is the
+  WordPress Site Icon.
+- **Share image:** new default `og:image` 1200×630 (plum, mark, wordmark, tagline); served as the original
+  PNG instead of the WebP copy for share crawlers.
+- Logo SVGs have text converted to paths (render without fonts); italic "R" self-hosted as a 792-byte subset
+  under its own family name. Sources: `scripts/logo/build_logo.py` (SVGs), `scripts/logo/render-assets.js` (PNGs).
+
 ## 2026-11-28 — Fixes
 
 - Hero "Follow on Facebook" button: Pearl text and border on a dark fill, Pearl fill with plum text on

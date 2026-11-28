@@ -1,2 +1,6 @@
 Hind Siliguri by Indian Type Foundry — SIL Open Font License 1.1 (https://openfontlicense.org).
 Bengali subset (U+0980-09FE etc.), weights 400 and 600, downloaded from Google Fonts.
+
+Cormorant Garamond by Christian Thalmann (Catharsis Fonts) — SIL Open Font License 1.1 (https://openfontlicense.org).
+cormorant-garamond-600italic-R.woff2: 600 italic, subset to the single glyph "R" for the logo wordmark
+(font-family "FabRove Logo R"). Downloaded from Google Fonts. The 600 roman face is self-hosted by Kadence.

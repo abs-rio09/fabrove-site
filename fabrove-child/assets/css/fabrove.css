@@ -195,6 +195,34 @@ input:focus, textarea:focus, select:focus {
 }
 .site-branding .site-title { font-size: 2rem; letter-spacing: .04em; color: var(--fr-plum); }
 .site-branding .site-description { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--fr-muted); }
+
+/* Logo — "Stitch Seal" mark + wordmark (inc/branding.php).
+   Mark centre = wordmark x-height centre: with line-height 1, Cormorant's x-height
+   centre sits .1255em below the line-box centre ((asc .924 - desc .287 - xh .386) / 2). */
+@font-face { font-family: "FabRove Logo R"; font-style: italic; font-weight: 600; font-display: swap; src: url(../fonts/cormorant-garamond-600italic-R.woff2) format("woff2"); unicode-range: U+0052; }
+.site-branding a.fr-logo, .fr-logo {
+	--fr-mark: 44px; --fr-word: 30px;
+	display: flex; align-items: center; gap: calc(var(--fr-mark) * .3); width: max-content;
+	text-decoration: none; border-radius: 4px;
+	transition: opacity 200ms var(--fr-ease);
+}
+.fr-logo:hover { opacity: .85; }
+.fr-logo:focus-visible { outline: 2px solid var(--fr-plum); outline-offset: 4px; }
+.fr-logo__mark { display: block; flex: none; width: var(--fr-mark); height: var(--fr-mark); }
+.fr-logo__word {
+	font-family: var(--fr-font-head); font-weight: 600; font-size: var(--fr-word); line-height: 1;
+	letter-spacing: .04em; white-space: nowrap; color: var(--fr-plum);
+	transform: translateY(-.1255em);
+}
+.fr-logo__word em { font-family: "FabRove Logo R", var(--fr-font-head); font-style: italic; color: #A8854F; }
+#mobile-header .site-branding a.fr-logo { --fr-mark: 36px; --fr-word: 26px; }
+/* Phones: a centred mark + wordmark would run into the search/cart icons at 360px,
+   so the logo sits left, next to the menu button. Icons keep their place. */
+@media (max-width: 719px) {
+	#mobile-header .site-header-row.site-header-row-center-column { grid-template-columns: auto 1fr auto; }
+	#mobile-header .site-header-main-section-center { justify-content: flex-start; padding-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .fr-logo { transition: none; } }
 .main-navigation .primary-menu-container > ul > li.menu-item > a {
 	font-size: .82rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
 	color: var(--fr-text); position: relative;
@@ -707,6 +735,11 @@ body.woocommerce-checkout .fr-float-msg, body.woocommerce-cart .fr-float-msg { d
 #colophon a:hover { color: var(--fr-gold); }
 #colophon .widget-title, #colophon h2, #colophon h3, #colophon .wp-block-heading { color: var(--fr-gold) !important; font-family: var(--fr-font-body); font-size: .78rem !important; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1rem; }
 #colophon .fr-footer-brand { font-family: var(--fr-font-head) !important; font-size: 2rem !important; color: var(--fr-pearl) !important; letter-spacing: .04em !important; text-transform: none !important; }
+/* Footer logo: stacked, mark centred above the wordmark (pearl + gold on plum) */
+#colophon .fr-footer-logo { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 0 1.25rem; }
+#colophon .fr-footer-logo__mark { display: block; width: 64px; height: 64px; }
+#colophon .fr-footer-logo .fr-logo__word { font-size: 2rem; color: var(--fr-pearl); transform: none; }
+#colophon .fr-footer-logo .fr-logo__word em { color: var(--fr-gold); }
 #colophon ul { list-style: none; margin: 0; padding: 0; }
 #colophon ul li { padding: .25em 0; }
 #colophon .site-middle-footer-wrap { padding: 3.5rem 0 2rem; }

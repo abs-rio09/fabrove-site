@@ -11,6 +11,7 @@ Child theme of Kadence. Parent theme files are never edited; all custom code liv
 | `inc/mobile.php` | Bottom navigation bar on phones (Home, Shop, Search, Wishlist, Cart) with live counts. |
 | `inc/performance.php` | Removes WooCommerce block checkout prefetch hints, jQuery Migrate, legacy head links and Google Fonts hints. |
 | `inc/seo.php` | Titles, meta descriptions, Open Graph/Twitter, JSON-LD (store, website, product enrichment), robots meta/robots.txt, sitemap tidy-up, PNG favicon. |
+| `inc/branding.php` | "Stitch Seal" logo: header branding (desktop + mobile, replaces Kadence branding output), footer stacked lockup (filters the brand widget), favicon/app-icon tags, italic-R font preload. Assets in `assets/logo/`. |
 | `template-parts/content/error-404.php` | Branded 404 page (overrides Kadence's template part). |
 | `assets/css/fabrove.css` | Source styles: design tokens (colour, spacing, type, motion), components, pages, accessibility, reduced motion. |
 | `assets/js/fabrove.js` | Source scripts: live search, sliders, reveal, quick view, AJAX add to cart, toasts, skeletons, size guide, sticky bar, filter drawer, wishlist, focus trap, phone validation. |
