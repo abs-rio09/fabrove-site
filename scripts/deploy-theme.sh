@@ -39,7 +39,7 @@ for path in / /my-account/ /shop/; do
 	[ "$code" = 200 ] && ok "$path → 200" || bad "$path → $code"
 done
 want=$(docker exec "$CONTAINER" stat -c %Y "$DEST/assets/css/fabrove.min.css")
-live=$(curl -s "$SITE/?deploycheck=$RANDOM" | grep -oE 'fabrove\.min\.css\?ver=[0-9.]+' | head -1 | grep -oE '[0-9]+$' || true)
+live=$(curl -s "$SITE/?deploycheck=$RANDOM" | grep -aoE 'fabrove\.min\.css\?ver=[0-9.]+' | head -1 | grep -oE '[0-9]+$' || true)
 [ "$live" = "$want" ] && ok "live CSS is the new file (ver …$want)" || bad "live CSS ver '$live' ≠ file '$want'"
 if [ $# -ge 2 ]; then
 	page=$(curl -s "$SITE/$1/?deploycheck=$RANDOM")

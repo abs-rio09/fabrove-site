@@ -3,4 +3,7 @@ Bengali subset (U+0980-09FE etc.), weights 400 and 600, downloaded from Google F
 
 Cormorant Garamond by Christian Thalmann (Catharsis Fonts) — SIL Open Font License 1.1 (https://openfontlicense.org).
 cormorant-garamond-600italic-R.woff2: 600 italic, subset to the single glyph "R" for the logo wordmark
-(font-family "FabRove Logo R"). Downloaded from Google Fonts. The 600 roman face is self-hosted by Kadence.
+(font-family "FabRove Logo R"). Downloaded from Google Fonts. cormorant-garamond-600-latin.woff2: 600 roman, Latin subset (headings).
+
+DM Sans by Colophon Foundry — SIL Open Font License 1.1 (https://openfontlicense.org).
+dm-sans-latin-var.woff2: variable (wght 100-1000), Latin subset, from Google Fonts.

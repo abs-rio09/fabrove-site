@@ -35,3 +35,34 @@ add_action( 'wp_head', function () {
 		);
 	}
 }, 2 );
+
+/*
+ * LCP: on phones the first category card (not the text hero) is the largest element in the viewport.
+ * Preload its image so it downloads right after the CSS instead of when the parser reaches it.
+ * Same srcset/sizes as the <img> (FABROVE_CAT_SIZES), so the browser reuses the preloaded file.
+ */
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	$slug    = 'three-piece'; // shortcode default
+	$content = (string) get_post_field( 'post_content', (int) get_option( 'page_on_front' ) );
+	if ( preg_match( '/\[fabrove_categories[^\]]*slugs="([^"]+)"/', $content, $m ) ) {
+		$slug = sanitize_title( strtok( $m[1], ',' ) );
+	}
+	$term  = get_term_by( 'slug', $slug, 'product_cat' );
+	$thumb = $term ? (int) get_term_meta( $term->term_id, 'thumbnail_id', true ) : 0;
+	if ( ! $thumb ) {
+		return;
+	}
+	$src    = wp_get_attachment_image_url( $thumb, 'woocommerce_single' );
+	$srcset = wp_get_attachment_image_srcset( $thumb, 'woocommerce_single' );
+	if ( $src ) {
+		printf(
+			'<link rel="preload" as="image" href="%s"%s imagesizes="%s" fetchpriority="high">' . "\n",
+			esc_url( $src ),
+			$srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '"' : '',
+			esc_attr( FABROVE_CAT_SIZES )
+		);
+	}
+}, 1 );

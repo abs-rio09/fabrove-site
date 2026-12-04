@@ -13,3 +13,6 @@ wp-files-copy/
 *.sql.gz
 *.tar.gz
 *.partial
+
+# WP-CLI binary (downloaded, mounted into the container)
+tools/wp-cli.phar

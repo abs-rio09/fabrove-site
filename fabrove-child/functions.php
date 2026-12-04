@@ -15,6 +15,11 @@ defined( 'ABSPATH' ) || exit;
 define( 'FABROVE_CHILD_VER', '1.0.0' );
 define( 'FABROVE_CHILD_DIR', get_stylesheet_directory() );
 define( 'FABROVE_CHILD_URI', get_stylesheet_directory_uri() );
+// 600×800 (3:4) sits between WooCommerce's 450w and 768w: right size for phone category cards and product images.
+add_action( 'after_setup_theme', function () {
+	add_image_size( 'fabrove-600', 600, 800, true );
+} );
+define( 'FABROVE_CAT_SIZES', '(max-width: 767px) 75vw, 33vw' ); // category cards: 74% wide scroller on phones, 3 columns above
 
 /* -------------------------------------------------------------------------
  * Helpers
@@ -260,15 +265,26 @@ add_shortcode( 'fabrove_categories', function ( $atts ) {
 			continue;
 		}
 		$thumb = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
-		$img   = $thumb ? wp_get_attachment_image( $thumb, 'woocommerce_single', false, array( 'class' => 'fr-cat__img', 'sizes' => '(max-width: 767px) 80vw, 33vw' ) ) : wc_placeholder_img( 'woocommerce_single', array( 'class' => 'fr-cat__img' ) );
+		// The first card is the mobile LCP element: no reveal fade, eager + high priority (it is also preloaded in <head>).
+		$first = ! isset( $shown );
+		$shown = true;
+		$iattr = array( 'class' => 'fr-cat__img', 'sizes' => FABROVE_CAT_SIZES );
+		if ( $first ) {
+			$iattr['loading']       = 'eager';
+			$iattr['fetchpriority'] = 'high';
+		} else {
+			$iattr['loading'] = 'lazy'; // off-screen in the phone scroller; would steal bandwidth from the LCP image
+		}
+		$img = $thumb ? wp_get_attachment_image( $thumb, 'woocommerce_single', false, $iattr ) : wc_placeholder_img( 'woocommerce_single', array( 'class' => 'fr-cat__img' ) );
 		printf(
-			'<a class="fr-cat fr-reveal" style="--fr-delay:%1$dms" href="%2$s">%3$s<span class="fr-cat__shade"></span><span class="fr-cat__text"><span class="fr-cat__bn" lang="bn">%4$s</span><span class="fr-cat__name">%5$s</span><span class="fr-cat__cta">%6$s →</span></span></a>',
+			'<a class="fr-cat%7$s" style="--fr-delay:%1$dms" href="%2$s">%3$s<span class="fr-cat__shade"></span><span class="fr-cat__text"><span class="fr-cat__bn" lang="bn">%4$s</span><span class="fr-cat__name">%5$s</span><span class="fr-cat__cta">%6$s →</span></span></a>',
 			(int) $i * 120,
 			esc_url( get_term_link( $term ) ),
 			$img, // phpcs:ignore
 			esc_html( isset( $bn[ $slug ] ) ? $bn[ $slug ] : '' ),
 			esc_html( $term->name ),
-			esc_html__( 'Shop now', 'fabrove-child' )
+			esc_html__( 'Shop now', 'fabrove-child' ),
+			$first ? '' : ' fr-reveal'
 		);
 	}
 	echo '</div>';

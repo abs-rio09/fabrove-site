@@ -6,9 +6,6 @@
 
 /* Self-hosted Hind Siliguri, Bengali glyphs only (downloaded only when a page contains Bangla text). OFL 1.1.
    The 600 face excludes U+09F3 (৳) so bold prices don't pull in a 73 KB font just for the taka sign. */
-@font-face { font-family: "Hind Siliguri"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/hind-siliguri-bengali-400.woff2) format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
-@font-face { font-family: "Hind Siliguri"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/hind-siliguri-bengali-600.woff2) format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09F2, U+09F4-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
-
 :root {
 	--fr-plum: #39243F;
 	--fr-plum-dark: #2A1A2F;
@@ -26,9 +23,9 @@
 	--fr-shadow-sm: 0 2px 10px rgba(42, 26, 47, .06);
 	--fr-shadow: 0 12px 34px rgba(42, 26, 47, .12);
 	--fr-ease: cubic-bezier(.22, .61, .36, 1);
-	--fr-font-body: "DM Sans", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-	--fr-font-head: "Cormorant Garamond", "Hind Siliguri", Georgia, serif;
-	--fr-font-bn: "Hind Siliguri", "DM Sans", sans-serif;
+	--fr-font-body: "DM Sans", "FR DM Sans Arial", "FR DM Sans Roboto", "Hind Siliguri", "FR Hind Noto", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--fr-font-head: "Cormorant Garamond", "FR Cormorant Times", "FR Cormorant Noto", "Hind Siliguri", "FR Hind Noto", Georgia, serif;
+	--fr-font-bn: "Hind Siliguri", "FR Hind Noto", "DM Sans", "FR DM Sans Arial", "FR DM Sans Roboto", sans-serif;
 
 	/* Spacing scale (4px base) */
 	--fr-s-1: 4px; --fr-s-2: 8px; --fr-s-3: 12px; --fr-s-4: 16px; --fr-s-5: 24px; --fr-s-6: 32px; --fr-s-7: 48px; --fr-s-8: 64px;
@@ -155,6 +152,7 @@ input:focus, textarea:focus, select:focus {
    Announcement bar
    ========================================================================== */
 .fr-announce {
+	height: 36px; /* fixed: same as the track, never depends on font loading */
 	background: var(--fr-plum-dark);
 	color: var(--fr-pearl);
 	font-size: .8rem;
@@ -199,11 +197,6 @@ input:focus, textarea:focus, select:focus {
 /* Logo — "Stitch Seal" mark + wordmark (inc/branding.php).
    Mark centre = wordmark x-height centre: with line-height 1, Cormorant's x-height
    centre sits .1255em below the line-box centre ((asc .924 - desc .287 - xh .386) / 2). */
-/* DM Sans 500 for the menus. Kadence self-hosts DM Sans as ONE variable file (wght 100–1000) but only
-   registers it as 400 and 700, so weight 500 rendered as 400. Same file Kadence preloads → no extra download.
-   If Kadence ever renames it (wp-content/fonts/dm-sans/), menus simply fall back to 400. */
-@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(../../../../fonts/dm-sans/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "FabRove Logo R"; font-style: italic; font-weight: 600; font-display: swap; src: url(../fonts/cormorant-garamond-600italic-R.woff2) format("woff2"); unicode-range: U+0052; }
 .site-branding a.fr-logo, .fr-logo {
 	--fr-mark: 44px; --fr-word: 30px;
 	display: flex; align-items: center; gap: calc(var(--fr-mark) * .3); width: max-content;
@@ -412,14 +405,19 @@ input:focus, textarea:focus, select:focus {
 .fr-hero .wp-block-button.is-style-outline .wp-block-button__link:visited { color: var(--fr-plum); background: rgba(255, 255, 255, .55); border: 2px solid var(--fr-plum); }
 .fr-hero .wp-block-button.is-style-outline .wp-block-button__link:hover,
 .fr-hero .wp-block-button.is-style-outline .wp-block-button__link:active { color: var(--fr-pearl); background: var(--fr-plum); border-color: var(--fr-plum); }
-.fr-hero__content > * { animation: fr-fade-up .6s var(--fr-ease) both; }
-.fr-hero__content > *:nth-child(2) { animation-delay: .08s; }
-.fr-hero__content > *:nth-child(3) { animation-delay: .16s; }
-.fr-hero__content > *:nth-child(4) { animation-delay: .24s; }
-.fr-hero__content > *:nth-child(5) { animation-delay: .32s; }
+/* No entrance animation on the hero text: it is above the fold and an LCP candidate (opacity 0 delayed LCP). */
 @keyframes fr-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.fr-hero__chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem !important; }
-.fr-hero__chips span { font-size: .78rem; color: var(--fr-plum); border: 1px solid var(--fr-lilac); padding: .35em .9em; border-radius: 999px; background: rgba(255, 255, 255, .6); }
+/* Badges: ONE row that never wraps (scrolls sideways if it doesn't fit), so the hero's height can't change when the
+   web fonts swap in. With wrapping, a few px wider fallback text pushed a badge to a 3rd row → hero 39px taller → CLS 0.14. */
+.fr-hero__chips { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: .5rem; margin-top: 1.5rem !important;
+	width: 100%; contain: inline-size; } /* contain: the long row must not widen the hero content (it is a flex item) */
+.fr-hero .wp-block-cover__inner-container { min-width: 0; }
+@media (max-width: 767px) { /* phones: swipeable row that runs to the screen edge, with a soft fade (like the category cards) */
+	.fr-hero__chips { width: calc(100% + (100vw - 100%) / 2); margin-right: calc((100% - 100vw) / 2); padding-right: 1.25rem; /* content is centred → this reaches the right screen edge */
+		-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
+}
+.fr-hero__chips::-webkit-scrollbar { display: none; }
+.fr-hero__chips span { flex: none; white-space: nowrap; font-size: .78rem; color: var(--fr-plum); border: 1px solid var(--fr-lilac); padding: .35em .9em; border-radius: 999px; background: rgba(255, 255, 255, .6); }
 .fr-scroll-cue { position: absolute; left: 50%; bottom: 1.4rem; width: 22px; height: 36px; border: 1.5px solid rgba(57,36,63,.35); border-radius: 12px; transform: translateX(-50%); }
 .fr-scroll-cue::after { content: ""; position: absolute; top: 7px; left: 50%; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--fr-gold); animation: fr-scroll 1.8s infinite; }
 @keyframes fr-scroll { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }

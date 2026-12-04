@@ -18,15 +18,20 @@ services:
       - db
     restart: unless-stopped
     ports:
-      - "8080:80"                     # সাইট চলবে localhost:8080-এ
+      - "127.0.0.1:8080:80"                    # সাইট চলবে localhost:8080-এ
     environment:
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_NAME: ${DB_NAME}
       WORDPRESS_DB_USER: ${DB_USER}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |          # hardening: no theme/plugin file editor in wp-admin
+        define( 'DISALLOW_FILE_EDIT', true );
     volumes:
       - wp_data:/var/www/html         # WordPress ফাইল, প্লাগইন, ছবি
       - ./php/uploads.ini:/usr/local/etc/php/conf.d/fabrove-uploads.ini:ro   # upload limit 16 MB
+      - ./tools/wp-cli.phar:/usr/local/bin/wp:ro   # WP-CLI survives container recreation
+      - ./apache/headers.load:/etc/apache2/mods-enabled/headers.load:ro   # enable mod_headers
+      - ./apache/security-headers.conf:/etc/apache2/conf-enabled/fabrove-security-headers.conf:ro
 
 volumes:
   db_data:
